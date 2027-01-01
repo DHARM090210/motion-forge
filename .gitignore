@@ -1,0 +1,15 @@
+.netlify/
+.openai/
+.env
+.env.*
+**/node_modules/
+__pycache__/
+*.log
+*.pem
+*.key
+*.motion.json
+*.webm
+*.mp4
+drafts/
+models/
+.local/
