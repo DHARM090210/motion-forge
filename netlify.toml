@@ -1,0 +1,12 @@
+[build]
+  publish = "dist"
+[functions]
+  directory = "netlify/functions"
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Permissions-Policy = "camera=(), microphone=(self), display-capture=(self), geolocation=()"
+    X-Robots-Tag = "noindex, nofollow"

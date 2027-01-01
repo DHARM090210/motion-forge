@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' blob: 'wasm-unsafe-eval'; worker-src blob:; img-src data: blob:; media-src data: blob:; connect-src 'self' blob: https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co; base-uri 'none'; form-action 'none'">
+<title>Motion Forge | HAXIONTECH</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+ <div class="logo"><svg viewBox="0 0 44 38" width="39" aria-hidden="true"><path fill="#2158ff" d="M0 34 13 4h9L9 34zm13 0L26 4h17l-4 9h-8l-9 21z"/><path fill="#749aff" d="m26 34 7-16h8l-7 16z"/></svg><b>Motion <em>Forge</em></b></div>
+ <button class="clear" id="title" title="Rename project"></button>
+ <span class="spacer"></span><small id="saved"></small>
+ <button id="studio" title="Voice studio" data-icon="audio"><span>Voice</span></button>
+ <button id="files" title="Projects" data-icon="folder"><span>Projects</span></button>
+ <button class="blue" id="export" data-icon="export">Export<span> video</span></button>
+</header>
+<main>
+<aside id="story">
+ <div class="row"><h2>Storyboard</h2><small class="pill" id="count"></small><div class="spacer"></div><button class="clear square" id="add" data-icon="plus" title="Add scene"></button></div>
+ <div id="scenes"></div>
+ <div id="brain"><button class="tinted wide" id="plan" data-icon="wand">Create storyboard</button></div>
+</aside>
+<section id="stage">
+ <div id="backdrop">
+  <span class="tag" data-icon="portrait">9:16</span><button id="big" class="square" data-icon="expand" title="Enlarge preview"></button>
+  <canvas id="preview" width="720" height="1280" aria-label="Live vertical preview" tabindex="0"></canvas>
+ </div>
+ <div class="transport row">
+  <span class="clock"><b id="now">00:00</b> / <span id="length">00:30</span></span>
+  <div class="row"><button class="clear square" id="prev" data-icon="prev" title="Previous scene"></button><button class="blue" id="play" data-icon="play" title="Play or pause"></button><button class="clear square" id="next" data-icon="next" title="Next scene"></button></div>
+  <button id="mute" class="clear square" data-icon="speaker" title="Mute preview"></button>
+ </div>
+</section>
+<aside id="edit">
+ <div class="row"><h2 id="sname"></h2><div class="spacer"></div><button class="square clear" id="copy" data-icon="copy" title="Duplicate scene"></button><button class="square clear" id="del" data-icon="trash" title="Delete scene"></button></div>
+ <nav id="tabs"><button data-tab="Edit" data-icon="sliders">Edit</button><button data-tab="Media" data-icon="image">Media</button><button data-tab="Audio" data-icon="audio">Audio</button></nav>
+ <div id="panel"></div>
+</aside>
+</main>
+<section id="time">
+ <div class="row tools"><h2>Timeline</h2><span class="bar"></span><button class="square clear" id="undo" title="Undo edit" data-icon="undo"></button><button class="square clear" id="redo" title="Redo edit" data-icon="redo"></button>
+ <div class="spacer"></div><button class="clear square" id="less" data-icon="minus" title="Zoom out"></button><input id="zoom" type="range" min="1" max="4" value="1" step=".25" aria-label="Timeline zoom"><button class="clear square" id="more" data-icon="plus" title="Zoom in"></button></div>
+ <div id="trackWrap">
+  <div class="trackTitles"><span></span><button class="clear" data-icon="film" title="Video track" id="vidTrack"></button><button class="clear" data-icon="music" title="Audio track" id="audTrack"></button></div>
+  <div id="scroll"><div id="tracks"><div id="ticks"></div><div id="clips"></div><button id="wave" title="Edit audio"><canvas></canvas><span></span></button><div id="needle"></div></div></div>
+ </div>
+</section>
+<dialog id="modal"><div class="row"><h2 id="heading"></h2><button class="clear square" title="Close" id="close" data-icon="close"></button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<input type="file" hidden id="picker">
+<script>
+const PHOTO=PHOTO_BYTES, SCORE=SCORE_BYTES, NARRATOR=VOICE_BYTES;
+/*CODE*/
+</script>
+</body></html>

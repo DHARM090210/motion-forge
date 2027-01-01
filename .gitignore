@@ -13,3 +13,5 @@ __pycache__/
 drafts/
 models/
 .local/
+src/*.jpg
+src/*.mp3
