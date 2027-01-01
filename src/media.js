@@ -90,7 +90,7 @@ function audioPanel(){
  on('speak',voiceStudio);on('mic',()=>capture('voice'));on('read',()=>modal('English voice guide','<p>Read the headline and caption for each scene in a confident, conversational voice. Record separately or use Record voice.</p>'+project.scenes.map((s,i)=>'<div><b>'+clock(start(i))+'</b> '+esc(s.narration??(s.title+' '+s.caption))+'</div>').join('')))
  $('resetMusic').hidden=!SCORE;on('resetMusic',async()=>{let a=base().music;await loadMedia(a,'audio');checkpoint();project.music=a;refresh()})
 }
-async function putSound(file,k){let a=await readData(file);await loadMedia(a,'audio');checkpoint();project[k]=a;if(k==='voice')project.bed=.21;refresh();toast('Audio ready')}
+async function putSound(file,k){let a=await readData(file);await loadMedia(a,'audio');checkpoint();project[k]=a;if(k==='voice'){project.voiceLayout=voiceLayout(project);project.bed=.21};refresh();toast('Audio ready')}
 function wave(){
  let canvas=$('wave').querySelector('canvas'),c=canvas.getContext('2d');canvas.width=1800;canvas.height=56
  let tracks=['music','voice'].filter(k=>project[k]);$('wave').querySelector('span').textContent=tracks.map(k=>project[k].name).join(' + ')||'Add audio'

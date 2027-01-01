@@ -12,7 +12,9 @@
 ## Second release
 
 - Clean public project in Linux desktop Chrome. Exported before first playback without imported tracks. The editor rendered 900 frames at 540 × 960, reported 10 MB and completed the browser download.
+- In Chrome, generated six scenes with the browser worker, downloaded the WAV, applied it, played the timeline, exported a 30.9-second 1080 × 1920 WebM and confirmed the download. The browser reported 927 frames and 19.5 MB. Longer lines automatically extended three scenes. This is a separate run from the personal MP4.
 - A six-line male voice track was generated with Kokoro locally in Node, timed and mixed with the original browser example using FFmpeg. The new personal MP4 decoded to 900 H.264 frames at 1080 × 1920 with 48 kHz stereo AAC, 30.00 seconds. Listened through the mix. Peak measured at −1.2 dBFS.
+- Final mobile-width check in a desktop Chrome iframe used the complete private JSON through the importer, reloaded JPEG and narration, changed the opening caption and played back. A test that waited for exactly 00:02 timed out. Manually confirmed advancement from 00:11 to 00:17, a sync warning after editing, successful 720 × 1280 output at 900 frames and the conversion help. The full editor reopened the changed caption with both tracks after navigating away.
 - Planner, agent and mocked Fish function checks passed. No live Fish credential, service eligibility or quota tested. No server-side generation of video or automatic publishing.
 
 ## Known limits

@@ -55,6 +55,9 @@ function alignVoice(clips,scenes){
 }
 let studioCleanup
 $('modal').addEventListener('close',()=>{studioCleanup?.();studioCleanup=null;$('result')?.pause()})
+function voiceLayout(p){
+ return JSON.stringify(p.scenes.map(s=>[s.d,s.narration??(s.caption||s.title)]))
+}
 function voiceStudio(){
  const lines=project.scenes.map(s=>s.narration??(s.caption||s.title))
  modal('Voice studio','<div class="sub"><h3>Michael · English male</h3><p>Generate scene by scene on this device with Kokoro. No API key or per-video fees. The first run downloads about 120 MB from jsDelivr and Hugging Face. Your text stays on this device. Use Wi-Fi and a desktop for best results.</p></div>'+
@@ -104,7 +107,7 @@ function voiceStudio(){
        if(!status.isConnected)return
        checkpoint()
        project.scenes.forEach((s,i)=>{s.d=timings[i];s.narration=script[i]})
-       project.voice=voice;project.bed=.21;sel=0;hide();refresh();toast('Narration applied')
+       project.voice=voice;project.voiceLayout=voiceLayout(project);project.bed=.21;sel=0;hide();refresh();toast('Narration applied')
       }catch(e){status.textContent=e.message}
      })
     }catch(e){error(e.message)}
@@ -119,7 +122,7 @@ function voiceStudio(){
   field.value='';button.disabled=true;target.textContent='Requesting a personal audition…'
   controller=new AbortController()
   try{
-   const response=await fetch('/.netlify/functions/fish-preview',{method:'POST',headers:{'Content-Type':'application/json','X-Motion-Test':'1'},body,credentials:'omit',cache:'no-store',redirect:'error',signal:controller.signal})
+   const response=await fetch('/.netlify/functions/fish-preview',{method:'POST',headers:{'Content-Type':'application/json','X-Motion-Test':'1'},body,credentials:'same-origin',cache:'no-store',redirect:'error',signal:controller.signal})
    if(!response.ok||!response.headers.get('content-type')?.startsWith('audio/')){
     target.textContent=({400:'Check the voice ID and test input.',401:'The key was rejected.',402:'Free access unavailable. No paid fallback.',403:'Request not authorized.',429:'Free capacity reached.'})[response.status]||'Free model unavailable. No retry or fallback.';return
    }

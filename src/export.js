@@ -11,7 +11,7 @@ let lastURL='',lastName='',lastBlob=null
 function fname(){return project.name.replace(/[^\w-]+/g,'_').slice(0,48)||'MotionForge'}
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
 function files(){
- modal('Projects','<p>The last edit is saved on this browser when storage is available. Keep a project file for each video. It includes imported media and audio.</p>'+btn('store','Save project file','blue')+btn('open','Open project file')+btn('loadExample','Load pizza example')+btn('newp','Create storyboard')+(lastURL?'<a href="'+lastURL+'" download="'+lastName+'">Download last render</a>':'')+'<div class="sub"><h3>Motion Forge · HAXIONTECH</h3><p>Editing and rendering stay local. Optional voice tools explain each network request. No automatic publishing. Media and browser storage limits apply. Check rights and factual claims before sharing.</p></div>')
+ modal('Projects','<p>The last edit is saved on this browser when storage is available. On shared computers use a private window, save your project file and close all private tabs when finished. It includes imported media and audio.</p>'+btn('store','Save project file','blue')+btn('open','Open project file')+btn('loadExample','Load pizza example')+btn('newp','Create storyboard')+(lastURL?'<a href="'+lastURL+'" download="'+lastName+'">Download last render</a>':'')+'<div class="sub"><h3>Motion Forge · HAXIONTECH</h3><p>Editing and rendering stay local. Optional voice tools explain each network request. No automatic publishing. Media and browser storage limits apply. Check rights and factual claims before sharing.</p></div>')
  on('store',()=>{download(new Blob([JSON.stringify(project)],{type:'application/json'}),fname()+'.motion.json');hide()})
  on('open',()=>{hide();pick('.json',async f=>{if(f.size>150*1024*1024)throw Error('Project exceeds 150 MB.');await useProject(JSON.parse(await f.text()))})})
  on('newp',planner);on('loadExample',()=>useProject(base())); 
@@ -21,13 +21,15 @@ async function useProject(p,first=false){
  if(typeof p?.demo!=='boolean'||!Number.isInteger(p.format)||p.format<0||p.format>=formats.length||p?.version!==1||!Array.isArray(p.scenes)||!p.scenes.length||p.scenes.length>24||p.scenes.some(s=>s.narration!=null&&(typeof s.narration!=='string'||s.narration.length>240)||!shots.includes(s.shot)||![s.name,s.title,s.caption].every(x=>typeof x==='string'&&x.length<=240)||!Number.isFinite(s.d)||s.d<2||s.d>30||!Number.isFinite(s.offset)||s.offset<0)||!['name','industry','brand','topic','url','action','detail','time','result'].every(k=>typeof p[k]==='string'&&p[k].length<=320)||![p.bed,p.gain].every(v=>Number.isFinite(v)&&v>=0&&v<=1))throw Error('Invalid MotionForge project.')
  for(let a of [p.music,p.voice])await loadMedia(a,'audio')
  for(let s of p.scenes)await loadMedia(s.media)
+ if(p.voice&&typeof p.voiceLayout!=='string')p.voiceLayout=voiceLayout(p)
  if(!first)checkpoint();project=p;sel=0;tabName='Edit';hide();refresh()
 }
 function exportMenu(){
  const missing=project.scenes.some(s=>['Phone frame','Full frame'].includes(s.shot)&&!s.media)
  let notes=[]
  if(!project.voice||!project.gain)notes.push('No narration. Add a cleared recording under Audio if needed.')
- else if(buffers.get(project.voice.data)?.duration>duration())notes.push('The voice track extends past the end and will be trimmed.')
+ else if(project.voiceLayout&&project.voiceLayout!==voiceLayout(project))notes.push('You edited the story after adding narration. Check sync or generate a new voice track before exporting.')
+ else if(buffers.get(project.voice.data)?.duration>duration()+.05)notes.push('The voice track extends past the end and will be trimmed.')
  if(!project.music&&!project.voice&&!project.fx)notes.push('This export will be silent.')
  if(missing)notes.push('Import media for every Full frame or Phone frame scene first.')
  if(!kinds.length)notes.push('Canvas video recording unavailable. Open this file in desktop Chrome or Edge.')
@@ -83,6 +85,11 @@ const watchResult=new MutationObserver(()=>{
  const data=lastBlob,filename=lastName
  if(!data)return
  const extra=(label,fn)=>{let button=document.createElement('button');button.textContent=label;button.onclick=async()=>{try{await fn()}catch(e){if(e.name!=='AbortError')button.textContent='Unavailable here. Use Download.'}};$('content').append(button)}
+ if(filename.endsWith('.webm')){
+  const note=document.createElement('details')
+  note.innerHTML='<summary>Need MP4 for Android?</summary><p>Download the WebM. On a computer with FFmpeg, rename it to input.webm and run this in the same folder.</p><code style="display:block;white-space:normal;overflow-wrap:anywhere;user-select:all">ffmpeg -n -i input.webm -vf "fps=30,format=yuv420p" -c:v libx264 -crf 18 -preset veryfast -c:a aac -b:a 160k -ar 48000 -movflags +faststart output.mp4</code>'
+  $('content').append(note)
+ }
  if(window.showSaveFilePicker)extra('Save as…',async()=>{const file=await window.showSaveFilePicker({suggestedName:filename});let writable=await file.createWritable();await writable.write(data);await writable.close()})
  else if(navigator.canShare){let files=[new File([data],filename,{type:data.type})];if(navigator.canShare({files}))extra('Save or share file',()=>navigator.share({files}))}
 })
