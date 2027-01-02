@@ -16,7 +16,7 @@ function matchIndustry(q){
  return Math.max(...scores)?scores.indexOf(Math.max(...scores)):6
 }
 function daily(day=Math.floor((Date.now()+19800000)/86400000)){
- return Array.from({length:6},(_,i)=>({v:(day+i)%6,f:(day*6+((day+i)%6))%formats.length}))
+ return Array.from({length:6},(_,i)=>({v:((day+i)%6+6)%6,f:((day*6+((day+i)%6+6)%6)%formats.length+formats.length)%formats.length}))
 }
 function scene(name,title,caption,shot,d=5){return {name,title,caption,shot,d,media:null,transition:'Sweep',offset:0}}
 const exampleNarration=['Friday night. Can two hungry guests book a table?', 'They call your restaurant. The kitchen is busy. Nobody picks up.', 'What if they could book right from the menu, while choosing a pizza?', 'They pick eight o’clock. Then tap Reserve a Table.', 'There it is. A table for two, confirmed on their phone.', 'Want this for your restaurant? Message Haxiontech with the word table.']

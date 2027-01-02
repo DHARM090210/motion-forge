@@ -1,0 +1,1 @@
+{"name":"motion-forge-worker","type":"module","private":true,"engines":{"node":">=22.12"},"dependencies":{"@napi-rs/canvas":"1.2.1","playwright-core":"1.66.1"},"devDependencies":{"@electric-sql/pglite":"0.6.4"}}

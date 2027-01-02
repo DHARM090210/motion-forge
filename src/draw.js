@@ -6,6 +6,7 @@ function duration(){return project.scenes.reduce((a,s)=>a+s.d,0)}
 function start(i){return project.scenes.slice(0,i).reduce((a,s)=>a+s.d,0)}
 function locate(t){let i=0;while(i<project.scenes.length-1&&t>=project.scenes[i].d){t-=project.scenes[i].d;i++}return [i,t]}
 function draw(canvas,index,t){
+ const blue=project.theme==='Cobalt'?'#154cc8':project.theme==='Deep royal'?'#263cb8':'#2157fa'
  const c=canvas.getContext('2d'),s=project.scenes[index],p=clamp(t/s.d),m=s.media?samples.get(s.media.data):null;
  const photo=m||(project.industry==='Restaurant'||s.shot==='Photo reveal'?oven:null)
  const pop=ease(t/.54),move=(1-pop)*36, W=540,H=960;

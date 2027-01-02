@@ -25,14 +25,190 @@ dialog{border:none;box-shadow:0 20px 80px #182a562f;border-radius:18px;width:min
 details summary{cursor:pointer;font-weight:600;padding:10px 0}#voiceStatus,#fishResult{overflow-wrap:anywhere}
 #studio{background:#eff4ff;color:var(--b);border-color:#dbe4ff}
 @media(max-width:480px){header{gap:4px;padding-inline:7px}header button{padding:0 8px}#title{flex:1;max-width:unset}.logo{border:none;padding:0}#title svg{display:none}}
+
+/* Private workspace */
+[hidden],body.locked>:not(#access),body:not(.locked)>#access{display:none!important}
+body.locked{display:block;overflow:auto;background:#edf3ff;height:auto}
+#access{min-height:100dvh;display:grid;place-items:center;padding:22px 14px;background:radial-gradient(ellipse at top left,#fcfdff 0%,transparent 63%),radial-gradient(circle at bottom right,#d9e5ff,transparent 60%),radial-gradient(#aec3fb65 .7px,transparent 1px) 0 0/18px 18px}
+.accessPanel{background:#fff;border:1px solid #dee7fc;box-shadow:0 24px 70px #1b438917;border-radius:24px;padding:clamp(24px,5vw,41px);width:min(100%,448px)}
+.identity{display:flex;align-items:center;font-weight:750;letter-spacing:-.75px;font-size:1.38rem}
+.identity svg{width:36px!important;height:32px!important;stroke:none!important;margin-right:9px}
+.identity strong{color:var(--b);margin-left:4px}
+.accountBadge{font-size:.68rem;letter-spacing:1.55px;color:#2a57d9;font-weight:750;margin:32px 0 9px}
+#access h1{font-size:1.9rem;letter-spacing:-1px;margin:0 0 10px}
+#access p,.videoRow small{font-size:.92rem;color:#586983;line-height:1.5}
+#accessForm{display:grid;gap:16px;margin-top:23px}
+#access label{margin:0;color:#223554;font-size:.91rem;display:grid;gap:7px}
+#access input,#enter{width:100%;min-height:46px;font-size:16px;padding:10px 12px}
+#access #accessState{color:#a7362b;margin-top:12px}
+.accessFoot{border-top:1px solid #e6ebf7;margin-top:22px;padding-top:16px;font-size:.81rem;color:#65718b}
+#archiveList,.videoRow{display:grid;gap:8px}
+.videoRow{padding:14px 0;border-top:1px solid #e3e8f4}
+.videoRow button{justify-self:start}
+#archivePlayer{max-width:100%;max-height:44dvh;display:block;margin:auto}
+#archiveMsg{font-weight:600;color:#1949c4}
+@media(max-width:1140px){#library span{display:none}header{gap:6px;padding-inline:10px}header button{padding-inline:9px}}
+@media(max-width:620px){header{gap:3px;padding-inline:5px}header button{padding-inline:6px}#title{min-width:0;flex:1;overflow:hidden}header .spacer{display:none}#export svg{display:none}}
+@media(max-width:365px){header .logo{display:none}header button{padding-inline:5px}}
+
+body.locked>#modal[open]{display:block!important}
+#accessTeam{margin-top:5px;width:100%;border:none;background:#f2f6ff;color:var(--b)}
+body.hub:not(.locked)>:is(header,main,#time),body:not(.hub)>#desk{display:none!important}
+#desk{display:grid;grid-template-columns:214px minmax(0,1fr);min-height:100dvh;background:#f5f7fc;color:#17284b;letter-spacing:-.18px}
+#desk button:focus-visible,#desk input:focus-visible{outline:3px solid #7394ff;outline-offset:2px}
+.studioSide{position:sticky;top:0;height:100dvh;background:white;border-right:1px solid #e3e8f2;display:flex;flex-direction:column;padding:27px 16px;gap:20px}
+.studioBrand{display:flex;align-items:center;font-weight:750;font-size:19px;letter-spacing:-.9px;padding:0 6px}
+.studioBrand svg{stroke:none;width:31px;height:30px;margin-right:9px}
+.studioBrand strong{color:var(--b);margin-left:4px}
+.eyebrow{letter-spacing:1.45px;font-size:10px;font-weight:750}
+.studioSide .eyebrow{margin:24px 12px 0;color:#73829c}
+.studioNav,.sidebarTail{display:grid;gap:6px}
+.studioSide button{border:none;justify-content:flex-start;gap:13px;color:#5c6b85;min-height:45px}
+.studioNav button.chosen{color:#164dea;background:#ebf1ff}
+.sidebarTail{margin-top:auto;border-top:1px solid var(--border);padding-top:18px}
+.studioMain{min-width:0}
+.studioBar{display:flex;align-items:center;gap:14px;background:white;border-bottom:1px solid #e4eaf2;padding:0 clamp(16px,4vw,60px);height:70px}
+.studioBar>b{letter-spacing:1.7px;font-size:12px}
+.studioBar .studioBrand,.studioBar #mobileTeam,.studioBar #lockNow{display:none}
+#deskContent{max-width:1360px;margin:auto;padding:32px clamp(20px,4vw,60px) 50px;animation:studioOpen .22s ease-out}
+@keyframes studioOpen{from{opacity:.2;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#deskContent{animation:none}#desk *{transition:none!important}}
+#desk h1{font-size:clamp(25px,2.4vw,36px);letter-spacing:-1.3px;line-height:1.12;margin:0 0 7px;font-weight:730}
+#desk h2{font-size:19px;letter-spacing:-.5px}
+#desk p,#desk small,.footLine{color:#61708a;line-height:1.5}
+#desk p{font-size:14px}
+#desk small,.footLine{font-size:12.5px;display:block;font-weight:450}
+#desk button{transition:background .15s,border-color .15s,box-shadow .2s}
+#desk button:hover:not(.blue){background-color:#f2f6ff;border-color:#bbcefe}
+.sectionHead,.between,.notice,.pair,.filter{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sectionHead{margin-bottom:24px}
+.sectionHead button{min-height:43px}
+.overview{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px}
+.hero,.sheet,.tile{border-radius:17px;padding:22px;background:white;border:1px solid #e0e6f0;box-shadow:0 3px 7px #22386704;min-width:0}
+#desk .hero{background:radial-gradient(ellipse at 90% 100%,#335fff,#1a4cf1 64%,#1742d9);color:white;display:flex;align-items:center;justify-content:space-between;gap:12px;border:none;box-shadow:0 7px 18px #1948d31e}
+.hero .eyebrow{opacity:.86}
+.bigNum{font-size:48px;font-weight:740;letter-spacing:-2px;line-height:1.32}
+.bigNum span{font-size:24px;opacity:.7}
+.progressDial{height:82px;width:82px;flex:none;display:grid;place-items:center;border-radius:50%;background:conic-gradient(white var(--done),#ffffff40 0)}
+.progressDial span{background:#2553f9;width:66px;height:66px;display:grid;place-items:center;border-radius:50%;font-weight:700;font-size:17px}
+#desk .tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;white-space:normal;text-align:left}
+.tile>div{color:#51617e;display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600}
+.tile>div svg,.notice svg{color:var(--b)}
+.tile strong{font-size:clamp(22px,2.2vw,34px);letter-spacing:-1px}
+.notice{background:#edf2ff;border:1px solid #dbe6ff;border-radius:14px;padding:13px 19px;margin:19px 0 24px;font-size:14px;font-weight:650;color:#24407b}
+.notice>div{flex:1}
+.notice button{background:transparent;color:#244dc5;border-color:#c4d3fc}
+.sheet{display:grid;gap:15px;align-content:start;margin-bottom:16px}
+.sheet h3{margin:4px 0}
+.schedule{padding:0;overflow:hidden;gap:0}
+.schedule .between{padding:20px 22px}
+.between input[type=date]{width:auto;max-width:165px}
+#desk .slot{display:grid;width:100%;grid-template-columns:85px 41px minmax(0,1fr) 71px 98px 20px;align-items:center;text-align:left;padding:15px 22px;border:0;border-top:1px solid #edf0f6;border-radius:0;gap:13px;white-space:normal}
+.slotTime{font-variant-numeric:tabular-nums;font-weight:620;font-size:13px}
+.slotCopy{min-width:0;overflow-wrap:anywhere}
+.slotCopy b{display:block;line-height:1.35;margin-bottom:4px;font-size:15px}
+.slotIcon{display:grid;place-items:center;background:#e8efff;color:#2452df;border-radius:12px;width:41px;height:45px}
+.slotIcon.c1,.slotIcon.c4{background:#ebf4ff;color:#1a619e}
+.slotIcon.c2,.slotIcon.c5{background:#eeedff;color:#554bd4}
+.modeTag{font-size:12px;color:#566882}
+.statusPill{background:#eff3fb;border-radius:7px;padding:6px 9px;font-size:12px;line-height:1.25;font-weight:610;color:#486084;width:fit-content;align-self:center}
+.statusPill.ok{background:#def6ec;color:#156348}
+.void{padding:28px 0;text-align:center}
+.void b{display:block;margin-bottom:9px}
+.settingsGrid,.fieldGrid,.screenings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.settingsGrid .sheet{margin:0}
+.sheet code{padding:12px;overflow-wrap:anywhere;background:#f1f5fe;color:#234792;border-radius:9px;user-select:all}
+.sheet input,.sheet select{min-width:0}
+.sheet button{justify-self:start}
+.job,.provider{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #e0e6f0;padding:15px 0;overflow-wrap:anywhere}
+.job p,.provider small{width:100%}
+.job b,.provider b{margin-right:auto}
+.filter{margin-bottom:16px}
+.screening{display:grid;grid-template-columns:minmax(96px,36%) 1fr;align-items:center;overflow-wrap:anywhere}
+.screening video{width:100%;aspect-ratio:9/16;background:#edf2ff;border-radius:10px}
+.screening button{margin-top:12px}
+.chartBar{height:11px;border-radius:20px;background:#edf3ff}
+.chartBar span{background:#2355fa;display:block;height:100%;border-radius:20px}
+#deskContent>.sheet{margin-top:16px}
+#deskContent .sheet label{min-width:0}
+#deskContent .sheet p{overflow-wrap:anywhere}
+@media(max-width:1190px){header>.logo{display:none}#addQueue span{display:none}}
+@media(max-width:1010px){
+#desk{display:block;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+.studioSide{position:fixed;inset:auto 0 0;z-index:8;height:auto;padding:7px 5px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #102c6609;border-top:1px solid #e3e8f1}
+.studioSide>:not(.studioNav){display:none}
+.studioNav{grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+.studioNav button{flex-direction:column;justify-content:center;padding:6px 0;font-size:11px;min-width:0;gap:6px}
+.studioBar>b,.studioBar .statusPill{display:none}
+.studioBar .studioBrand,.studioBar #mobileTeam,.studioBar #lockNow{display:flex}
+.studioBar{height:60px;gap:6px}
+.studioBar button{padding:0 8px;font-size:12px}
+.studioBrand{padding:0;font-size:17px}
+#deskContent{padding:22px 16px}
+.overview{gap:10px}
+.hero,.tile,.sheet:not(.schedule){padding:16px}
+}
+@media(max-width:730px){
+.overview,.settingsGrid,.screenings{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero{grid-column:1/-1;padding:18px 20px}
+.settingsGrid,.screenings{grid-template-columns:minmax(0,1fr)}
+#desk .slot{grid-template-columns:57px minmax(0,1fr) 76px;gap:8px;padding:13px 12px}
+.slot .slotIcon,.slot>svg{display:none}
+.slot .modeTag{grid-column:2;font-size:11px}
+.slot .statusPill{grid-column:3;grid-row:1;justify-self:end}
+.slotCopy b{font-size:14px}
+.slot .slotTime{font-size:11px}
+#desk .slot small{font-size:11.5px}
+.schedule .between{padding:15px 12px;gap:5px}
+#desk .schedule h2{font-size:16px}
+.between input[type=date]{max-width:134px;padding:8px;font-size:13px}
+.sectionHead{gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.sectionHead button{padding:0 11px;font-size:13px}
+#desk h1{font-size:24px}
+#desk .sectionHead p{font-size:12px}
+#desk .tile{padding:14px 12px;gap:5px}
+#desk .tile small,#desk .notice small{font-size:11.5px}
+.tile>div{font-size:12px;gap:4px}
+.notice{padding:12px;gap:8px;font-size:12px;margin:12px 0}
+.notice button{padding:0 8px;font-size:12px}
+.notice>svg{display:none}
+.fieldGrid{gap:9px}
+#deskContent input:not([type=checkbox]),#deskContent textarea,#deskContent select{font-size:16px}
+#deskContent input[type=date]{font-size:12px}
+#toast{bottom:90px}
+#dashboard{font-size:12px}#dashboard svg{display:none}
+}
+@media(max-width:450px){header #lock,header #library{display:none}header #title{flex:1;max-width:none}#deskContent{padding:18px 12px}.studioBar{padding:0 10px}.studioNav button{font-size:10.5px}.statusPill{font-size:11px}#desk h1{font-size:22px}.pair{flex-wrap:wrap}}
 </style>
 </head>
-<body>
+<body class="locked">
+<section id="access" aria-label="Private workspace">
+ <div class="accessPanel">
+  <div class="identity"><svg viewBox="0 0 44 38" width="36" aria-hidden="true"><path fill="#2158ff" d="M0 34 13 4h9L9 34zm13 0L26 4h17l-4 9h-8l-9 21z"/><path fill="#749aff" d="m26 34 7-16h8l-7 16z"/></svg>Motion <strong>Forge</strong></div>
+  <div class="accountBadge">HAXIONTECH &nbsp; / &nbsp; PRIVATE WORKSPACE</div>
+  <h1 id="accessHeading">Opening your studio…</h1>
+  <p id="accessHint">Checking access to this workspace.</p>
+  <form id="accessForm" hidden>
+   <label>Login ID<input id="accountEmail" required type="email" autocomplete="username" placeholder="Email address" maxlength="254" autocapitalize="none" spellcheck="false"></label>
+   <label>Password<input id="accountPass" required type="password" autocomplete="current-password" minlength="15" maxlength="256" placeholder="Your password"></label>
+   <label id="confirmLabel" hidden>Confirm password<input id="accountConfirm" type="password" autocomplete="new-password" maxlength="256" placeholder="Repeat your password"></label>
+   <button id="enter" class="blue wide" type="submit">Unlock studio</button>
+  </form>
+  <p id="accessState" role="status"></p>
+  <button hidden id="reopen">Reload</button>
+  <button type="button" id="accessTeam">Team sign-in</button><div class="accessFoot"><span id="scope"></span> · Encrypted on this device</div>
+ </div>
+</section>
+<div id="desk"></div>
 <header>
+ <button id="dashboard" aria-label="Studio home" title="Studio home" data-icon="folder">Home</button>
  <div class="logo"><svg viewBox="0 0 44 38" width="39" aria-hidden="true"><path fill="#2158ff" d="M0 34 13 4h9L9 34zm13 0L26 4h17l-4 9h-8l-9 21z"/><path fill="#749aff" d="m26 34 7-16h8l-7 16z"/></svg><b>Motion <em>Forge</em></b></div>
  <button class="clear" id="title" title="Rename project"></button>
  <span class="spacer"></span><small id="saved"></small>
+ <button id="lock" title="Lock workspace" aria-label="Lock workspace"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg></button>
  <button id="studio" aria-label="Voice" title="Voice studio" data-icon="audio"><span>Voice</span></button>
+ <button id="addQueue" title="Queue current edit" aria-label="Queue current edit" data-icon="plus"><span>Queue</span></button>
+ <button id="library" title="Saved videos" aria-label="Saved videos" data-icon="film"><span>Videos</span></button>
  <button id="files" title="Projects" data-icon="folder"><span>Projects</span></button>
  <button class="blue" id="export" data-icon="export">Export<span> video</span></button>
 </header>
@@ -117,7 +293,7 @@ function matchIndustry(q){
  return Math.max(...scores)?scores.indexOf(Math.max(...scores)):6
 }
 function daily(day=Math.floor((Date.now()+19800000)/86400000)){
- return Array.from({length:6},(_,i)=>({v:(day+i)%6,f:(day*6+((day+i)%6))%formats.length}))
+ return Array.from({length:6},(_,i)=>({v:((day+i)%6+6)%6,f:((day*6+((day+i)%6+6)%6)%formats.length+formats.length)%formats.length}))
 }
 function scene(name,title,caption,shot,d=5){return {name,title,caption,shot,d,media:null,transition:'Sweep',offset:0}}
 const exampleNarration=['Friday night. Can two hungry guests book a table?', 'They call your restaurant. The kitchen is busy. Nobody picks up.', 'What if they could book right from the menu, while choosing a pizza?', 'They pick eight o’clock. Then tap Reserve a Table.', 'There it is. A table for two, confirmed on their phone.', 'Want this for your restaurant? Message Haxiontech with the word table.']
@@ -183,6 +359,7 @@ function duration(){return project.scenes.reduce((a,s)=>a+s.d,0)}
 function start(i){return project.scenes.slice(0,i).reduce((a,s)=>a+s.d,0)}
 function locate(t){let i=0;while(i<project.scenes.length-1&&t>=project.scenes[i].d){t-=project.scenes[i].d;i++}return [i,t]}
 function draw(canvas,index,t){
+ const blue=project.theme==='Cobalt'?'#154cc8':project.theme==='Deep royal'?'#263cb8':'#2157fa'
  const c=canvas.getContext('2d'),s=project.scenes[index],p=clamp(t/s.d),m=s.media?samples.get(s.media.data):null;
  const photo=m||(project.industry==='Restaurant'||s.shot==='Photo reveal'?oven:null)
  const pop=ease(t/.54),move=(1-pop)*36, W=540,H=960;
@@ -344,19 +521,8 @@ let project=base(),sel=0,tabName='Edit',pos=0,playing=false,busy=false,muted=fal
 let current=()=>project.scenes[sel]
 function toast(msg){$('toast').hidden=false;$('toast').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,4200)}
 function modal(name,html){stop();$('result')?.pause();$('heading').textContent=name;$('content').innerHTML=html;$('modal').showModal()}
-function hide(){studioCleanup?.();studioCleanup=null;$('modal').close();$('result')?.pause();$('content').replaceChildren()}
+function hide(){clearPlayer();studioCleanup?.();studioCleanup=null;$('modal').close();$('result')?.pause();$('content').replaceChildren()}
 on('close',hide)
-function openDB(){return new Promise(resolve=>{try{
- let r=indexedDB.open('motionforge-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('projects');r.onerror=()=>resolve();r.onsuccess=()=>resolve(r.result)
-}catch{resolve()}})}
-function save(){
- $('saved').textContent='Saving…';let ticket=++rev
- setTimeout(()=>{
- if(ticket!==rev)return
- let fail=()=>{$('saved').textContent='Use project file';$('saved').title='Local storage unavailable. Save a project file.'}
- try{const tx=db.transaction('projects','readwrite');tx.objectStore('projects').put(project,'latest');tx.oncomplete=()=>{if(ticket===rev)$('saved').innerHTML=icon('save')+'Saved locally'};tx.onabort=fail}catch{fail()}
- },350)
-}
 function checkpoint(){
  stop()
  // Imported assets are immutable. Keep references instead of copying megabytes per keystroke.
@@ -462,7 +628,7 @@ $('ticks').onpointerdown=e=>{$('ticks').setPointerCapture(e.pointerId);seek(e)}
 $('ticks').onpointermove=e=>{if($('ticks').hasPointerCapture(e.pointerId))seek(e)}
 $('zoom').oninput=()=>{$('tracks').style.width=100*$('zoom').value+'%';timeline();paint()}
 for(let k of ['less','more'])on(k,()=>{$('zoom').value=+$('zoom').value+(k==='more'?.25:-.25);$('zoom').oninput()})
-document.onkeydown=e=>{if($('modal').open||/INPUT|TEXTAREA|BUTTON|SELECT/.test(e.target.tagName))return
+document.onkeydown=e=>{if(locked||document.body.classList.contains('hub')||$('modal').open||/INPUT|TEXTAREA|BUTTON|SELECT/.test(e.target.tagName))return
  if(e.key==='Escape')$('stage').classList.remove('large')
  if(e.code==='Space'){e.preventDefault();toggle()}
 }
@@ -646,7 +812,7 @@ async function speechWorker(){
    for(let i=0;i<e.data.lines.length;i++){
     send('Speaking scene '+(i+1)+' of '+e.data.lines.length)
     let text=e.data.lines[i]
-    let audio=text?(await engine.generate(text,{voice:'am_michael',speed:e.data.speed})).audio:new Float32Array(0)
+    let audio=text?(await engine.generate(text,{voice:e.data.voice,speed:e.data.speed})).audio:new Float32Array(0)
     clips.push(audio)
    }
    postMessage({clips},clips.map(a=>a.buffer))
@@ -659,7 +825,7 @@ function wavFile(pcm){
  const u=(o,n)=>v.setUint32(o,n,true),w=(o,n)=>v.setUint16(o,n,true)
  txt(0,'RIFF');u(4,b.byteLength-8);txt(8,'WAVEfmt ');u(16,16);w(20,1);w(22,1);u(24,24000);u(28,48000);w(32,2);w(34,16);txt(36,'data');u(40,pcm.length*2)
  pcm.forEach((n,i)=>v.setInt16(44+2*i,clamp(n,-1,1)*32767,true))
- return new File([b],'Motion Forge · Michael.wav',{type:'audio/wav'})
+ return new File([b],'Motion Forge · '+settings().voice+'.wav',{type:'audio/wav'})
 }
 function alignVoice(clips,scenes){
  if(clips.length!==scenes.length)throw Error('Scene count changed. Generate again.')
@@ -677,13 +843,13 @@ function voiceLayout(p){
 }
 function voiceStudio(){
  const lines=project.scenes.map(s=>s.narration??(s.caption||s.title))
- modal('Voice studio','<div class="sub"><h3>Michael · English male</h3><p>Generate scene by scene on this device with Kokoro. No API key or per-video fees. The first run downloads about 120 MB from jsDelivr and Hugging Face. Your text stays on this device. Use Wi-Fi and a desktop for best results.</p></div>'+
+ modal('Voice studio','<div class="sub"><h3>'+esc(settings().voice)+' · English male</h3><p>Generate scene by scene on this device with Kokoro. No API key or per-video fees. The first run downloads about 120 MB from jsDelivr and Hugging Face. Your text stays on this device. Use Wi-Fi and a desktop for best results.</p></div>'+
  lines.map((v,i)=>area('line'+i,'Scene '+num(i+1)+' · '+project.scenes[i].d+'s',v,180)).join('')+
- select('pace','Pace',['0.95','1.05','1.15'],'1.05')+'<small>Blank lines leave silence. Longer narration automatically extends its scene. Review timing before export.</small>'+
+ select('pace','Pace',['0.95','1.05','1.15'],settings().pace)+'<small>Blank lines leave silence. Longer narration automatically extends its scene. Review timing before export.</small>'+
  btn('createVoice','Generate local narration','blue wide')+'<p id="voiceStatus" role="status"></p><div id="listen"></div>'+
  '<details><summary>Fish Audio · personal developer test only</summary><div class="sub"><p>Test s3-pro-free with your own key and an authorized voice. No paid fallback. Fair-use capacity varies. Free output is excluded from projects and exports.</p><p>The HTTPS server forwards your key and test text to Fish Audio. The app clears the key field after submission and never saves it. Fish may retain content. Never submit client data.</p>'+
  '<label>API key<input type="password" id="fishKey" autocomplete="off" maxlength="512" spellcheck="false"></label>'+
- input('fishVoice','Optional authorized voice ID','',32)+area('fishText','Personal test text','The morning sun is shining over the hills.',240)+
+ input('fishVoice','Optional authorized voice ID',settings().fishVoice,32)+area('fishText','Personal test text','The morning sun is shining over the hills.',240)+
  check('fishConsent','I have permission and this is a personal test.',false)+btn('fishTest','Test free model')+'<div id="fishResult"></div></div></details>')
  const fishEnabled=location.protocol==='https:'&&location.hostname==='motion-forge-haxiontech.netlify.app'
  if(!fishEnabled){
@@ -729,7 +895,7 @@ function voiceStudio(){
      })
     }catch(e){error(e.message)}
    }
-   worker.postMessage({lines:script,speed:+$('pace').value})
+   worker.postMessage({lines:script,voice:settings().voice,speed:+$('pace').value})
   }catch(e){error(e.message)}
  })
  on('fishTest',async()=>{
@@ -750,6 +916,646 @@ function voiceStudio(){
  })
 }
 on('studio',voiceStudio)
+
+// Team login authenticates hosted requests. Web Crypto unlocks the private files.
+// The server receives only the ID and an encrypted key envelope, never the password.
+const offlineSite=location.protocol==='file:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname)
+const utf=new TextEncoder(), readUTF=new TextDecoder()
+const random=n=>crypto.getRandomValues(new Uint8Array(n))
+const hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join('')
+const bytes=s=>Uint8Array.from(s.match(/../g),v=>parseInt(v,16))
+let vaultKey,settingUp=false,writing=Promise.resolve(),archiveURL=null,locked=true,archiving=0
+const cipher=(iv,label)=>({name:'AES-GCM',iv,additionalData:utf.encode('MotionForge/v1/'+label)})
+const jsonBytes=p=>utf.encode(JSON.stringify(p))
+async function seal(data,label){
+ const iv=random(12)
+ return {iv,body:await crypto.subtle.encrypt(cipher(iv,label),vaultKey,data)}
+}
+async function unseal(obj,label){return crypto.subtle.decrypt(cipher(obj.iv,label),vaultKey,obj.body)}
+async function derive(password,salt){
+ const raw=await crypto.subtle.importKey('raw',utf.encode(password),'PBKDF2',false,['deriveKey'])
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,hash:'SHA-256',iterations:600000},raw,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+}
+function storage(store,method,...args){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(store,['get','getAllKeys'].includes(method)?'readonly':'readwrite')
+  const r=tx.objectStore(store)[method](...args)
+  tx.oncomplete=()=>resolve(r.result)
+  tx.onabort=()=>reject(tx.error||Error('Storage unavailable'))
+ })
+}
+function openDB(){
+ return new Promise((resolve,reject)=>{
+  const r=indexedDB.open('motionforge-v1',2)
+  r.onupgradeneeded=()=>{for(const name of ['projects','access','videos'])if(!r.result.objectStoreNames.contains(name))r.result.createObjectStore(name)}
+  r.onblocked=()=>$('accessState').textContent='Close any older Motion Forge tabs and reload.'
+  r.onerror=()=>reject(Error('Browser storage unavailable.'))
+  r.onsuccess=()=>{r.result.onversionchange=()=>r.result.close();resolve(r.result)}
+ })
+}
+async function account(action,email,record){
+ if(offlineSite){
+  if(action==='setup'){await storage('access','add',record,'owner');return {}}
+  const saved=await storage('access','get','owner')
+  return {setup:!saved,record:saved}
+ }
+ const res=await fetch('/.netlify/functions/vault',{method:'POST',credentials:'same-origin',cache:'no-store',redirect:'error',headers:{'Content-Type':'application/json','X-Motion-Vault':'1'},body:JSON.stringify({action,email,record})})
+ if(!res.ok)throw Error(res.status===409?'Setup changed. Reload to sign in.':res.status===403?'Check your login ID and Netlify owner account.':'Account unavailable. Reload and try again.')
+ return res.json()
+}
+async function access(){
+ $('scope').textContent=offlineSite?'Local profile':'Private Netlify site'
+ try{
+  if(!window.crypto?.subtle)throw Error('Use HTTPS or localhost.')
+  db=await openDB()
+  const status=await account('status')
+  if(typeof status.setup!=='boolean')throw Error('Invalid response')
+  settingUp=status.setup
+  $('accessState').textContent=''
+  $('confirmLabel').hidden=!settingUp
+  $('accountConfirm').required=settingUp
+  $('accountPass').autocomplete=settingUp?'new-password':'current-password'
+  $('accessHeading').textContent=settingUp?'Set your password':'Welcome back'
+  $('accessHint').textContent=(offlineSite?'This profile is separate from the hosted account. ':'Use your HAXIONTECH email. ')+(settingUp?'Choose at least 15 characters. Save it in a password manager. Lost passwords cannot recover encrypted files.':'Enter your password to unlock saved projects and videos.')
+  $('enter').textContent=settingUp?'Create password & open':'Unlock studio'
+  $('accessForm').hidden=false
+ }catch(e){
+  $('accessHeading').textContent='Studio locked'
+  $('accessHint').textContent=offlineSite?'Enable browser storage and use a modern browser on localhost or open the HTML file.':'Sign in as the Netlify owner and allow browser storage, then reload. Your files have not been changed.'
+  $('reopen').hidden=false
+ }
+}
+on('reopen',()=>location.reload())
+$('accessForm').onsubmit=async e=>{
+ e.preventDefault()
+ if($('enter').disabled||!locked)return
+ const email=$('accountEmail').value.trim().toLowerCase(),pass=$('accountPass').value
+ const message=$('accessState')
+ if(pass.length<15||pass.length>256||!pass.trim()){message.textContent='Use at least 15 characters.';return}
+ if(settingUp&&pass!==$('accountConfirm').value){message.textContent='The passwords do not match.';return}
+ $('enter').disabled=true;message.textContent='Opening your studio…'
+ try{
+  let seed
+  if(settingUp){
+   const salt=random(16),iv=random(12),k=await derive(pass,salt)
+   seed=random(32)
+   const data=await crypto.subtle.encrypt(cipher(iv,'owner/'+email),k,seed)
+   await account('setup',email,{salt:hex(salt),iv:hex(iv),data:hex(data)})
+   settingUp=false
+  }else{
+   const {record}=await account('unlock',email)
+   const k=await derive(pass,bytes(record.salt))
+   seed=new Uint8Array(await crypto.subtle.decrypt(cipher(bytes(record.iv),'owner/'+email),k,bytes(record.data)))
+  }
+  vaultKey=await crypto.subtle.importKey('raw',seed,'AES-GCM',false,['encrypt','decrypt'])
+  seed.fill(0)
+  $('accessForm').reset()
+  locked=false
+  document.body.classList.remove('locked')
+  await init()
+  try{await startStudio()}catch(err){toast('Studio records unavailable. Editor remains open.')}
+ }catch(err){
+  if(locked){
+   $('accountPass').value='';$('accountConfirm').value=''
+   message.textContent=/^(Check your|Setup changed|Account unavailable)/.test(err.message)?err.message:'Could not unlock. Check your ID, password and connection.'
+   $('enter').disabled=false
+  }else toast('Unable to open the last project. Reload and try again.')
+ }
+}
+function persistProject(ticket){
+ writing=writing.then(async()=>{
+  if(ticket!==rev||!vaultKey)return
+  const data=await seal(jsonBytes(project),'latest')
+  if(ticket!==rev)return
+  await storage('projects','put',data,'latest')
+  if(ticket===rev)$('saved').innerHTML=icon('save')+'Saved locally'
+ }).catch(()=>{$('saved').textContent='Save project file';$('saved').title='Local save failed. Save a project file before leaving.'})
+ return writing
+}
+function save(){
+ if(locked||!vaultKey)return
+ $('saved').textContent='Saving…'
+ const ticket=++rev
+ setTimeout(()=>{if(ticket===rev)persistProject(ticket)},500)
+}
+function clearPlayer(){
+ $('archivePlayer')?.pause()
+ if(archiveURL)URL.revokeObjectURL(archiveURL)
+ archiveURL=null
+}
+$('modal').addEventListener('close',()=>{if(!$('modal').open)clearPlayer()})
+on('lock',async()=>{
+ if(locked||busy)return
+ if(archiving){toast('Finishing the video save. Try again in a moment.');return}
+ stop();locked=true
+ $('accessForm').hidden=true;$('accessHeading').textContent='Locking…';$('accessHint').textContent='';$('accessState').textContent=''
+ document.body.classList.add('locked')
+ await saveDesk
+ await persistProject(++rev)
+ if($('saved').textContent==='Save project file'&&!confirm('Local save failed. Lock anyway and lose unsaved edits?')){
+  locked=false;document.body.classList.remove('locked');return
+ }
+ vaultKey=null;db.close();location.reload()
+})
+window.addEventListener('pagehide',()=>{document.body.classList.add('locked');vaultKey=null})
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+window.addEventListener('beforeunload',e=>{if(archiving||busy){e.preventDefault();e.returnValue=true}})
+async function storeRender(blob,name,seconds,snapshot=structuredClone(project),job=renderJob){
+ renderJob=null
+ const state=document.createElement('p')
+ state.id='archiveMsg';state.setAttribute('role','status');state.textContent='Saving encrypted video…'
+ $('content').prepend(state);archiving++
+ try{
+  const id=Date.now()+'-'+hex(random(8))
+  await ensureSpace(blob.size+jsonBytes(snapshot).length)
+  const meta=await seal(jsonBytes({name,type:blob.type,seconds}),'info/'+id)
+  const video=await seal(await blob.arrayBuffer(),'video/'+id)
+  await storage('videos','add',{meta,video},id)
+  state.textContent='Saved in Videos on this device.'
+  try{
+   await putSecret('version/'+id,snapshot)
+   const item={id,name,seconds,ref:snapshot.slot?.ref||'',meta:versionData(snapshot,settings(),await hashOf(blob),today().day),status:'In review',history:[],projectHash:await hashOf(snapshot)}
+   desk.items.unshift(item)
+   await commitDesk()
+   await jobFinished(job)
+   if(state.isConnected){const b=document.createElement('button');b.textContent='Review version';b.onclick=()=>{studioPage('Review');review(item)};state.after(b)}
+  }catch{await jobFinished(job,'Snapshot failed. Save the project separately.').catch(()=>{});state.textContent='Movie saved in Videos. Project snapshot failed. Save your project manually.'}
+  if(!state.isConnected)toast(state.textContent)
+ }catch{
+  await jobFinished(job,'Storage failure. Download the output.')
+  state.textContent='Video not saved. Storage may be full. Download it now.'
+  if(!state.isConnected)toast(state.textContent)
+ }finally{archiving--}
+}
+async function library(){
+ clearPlayer()
+ modal('Saved videos','<p>Finished exports save automatically in this browser. Clearing site data or closing a private window removes them. Download important videos for backup.</p><div id="archiveList">Loading…</div>')
+ const list=$('archiveList')
+ try{
+  const ids=(await storage('videos','getAllKeys')).reverse()
+  if(!list.isConnected)return
+  list.textContent=ids.length?'':'No saved videos yet. Export a video to add it here.'
+  ids.forEach((id,i)=>{
+   const row=document.createElement('div');row.className='videoRow'
+   const caption=document.createElement('b');caption.textContent='Export '+(ids.length-i)+' · '+new Date(Number(id.split('-')[0])).toLocaleString()
+   const button=document.createElement('button');button.textContent='Open video'
+   button.onclick=async()=>{
+    button.disabled=true
+    try{
+     const data=await storage('videos','get',id)
+     const meta=JSON.parse(readUTF.decode(await unseal(data.meta,'info/'+id)))
+     const file=new Blob([await unseal(data.video,'video/'+id)],{type:meta.type})
+     if(!list.isConnected)return
+     clearPlayer();archiveURL=URL.createObjectURL(file)
+     modal('Saved video','<video controls playsinline id="archivePlayer" src="'+archiveURL+'"></video><p>'+esc(meta.name)+' · '+meta.seconds.toFixed(1)+'s · '+(file.size/1048576).toFixed(1)+' MB</p><a class="blue wide" href="'+archiveURL+'" download="'+esc(meta.name)+'">Download video</a>'+btn('toLibrary','All videos')+btn('deleteVideo','Delete this saved copy'))
+     on('toLibrary',library)
+     on('deleteVideo',async()=>{
+      if(!confirm('Permanently delete this saved copy from this browser?'))return
+      try{await storage('videos','delete',id);desk.items=desk.items.filter(v=>v.id!==id);await storage('projects','delete','version/'+id);await commitDesk();library()}catch{toast('Could not delete the saved copy.')}
+     })
+    }catch{button.disabled=false;button.textContent='Unable to open this copy'}
+   }
+   row.append(caption,button);list.append(row)
+  })
+ }catch{list.textContent='Local video storage is unavailable.'}
+}
+on('library',library)
+
+// Shared policy. No API calls or timers publish anything.
+function productionDefaults(){
+ return {count:6,create:'20:30',zone:'Asia/Kolkata',slots:['02:00','06:00','10:00','14:00','18:00','22:00'],mode:'Automatic suggestions',dimension:'Alternate 2D / 3D',seconds:35,language:'English',voice:'am_michael',pace:'1.05',theme:'Royal blue',platform:'YouTube + Instagram',topic:'',context:'India',format:'Daily rotation',paused:true,engine:'Local stories',character:'Business owner',gender:'Male',age:'Adult',emotion:'Confident',fishVoice:''}
+}
+function localParts(date,zone){
+ const fields=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(date).map(x=>[x.type,x.value]))
+ return {day:[fields.year,fields.month,fields.day].join('-'),time:fields.hour+':'+fields.minute}
+}
+function planSlots(pref,day){
+ const n=Date.parse(day+'T00:00:00Z')/86400000
+ const ideas=daily(n)
+ return pref.slots.map((time,i)=>{
+  let {v,f}=ideas[i%6];if(i>=6)f=(f+6)%formats.length
+  if(pref.format!=='Daily rotation')f=formats.indexOf(pref.format)
+  const row=verticals[v],kind=pref.dimension==='Alternate 2D / 3D'?(i%2?'3D':'2D'):pref.dimension
+  return {day,time,ref:day+'/'+time+'/'+pref.zone,v,f,kind,topic:pref.mode==='Manual topic'?pref.topic:row[10],industry:row[0],hook:row[2]}
+ })
+}
+function versionData(p,pref,hash,day){
+ return {title:String(p.seo||p.name).slice(0,100),description:p.scenes.map(s=>s.caption).join(' ').slice(0,1500),tags:String(p.tags||[p.industry,p.topic,'HAXIONTECH'].join(', ')).slice(0,450),date:p.slot?.day||day,time:p.slot?.time||pref.slots[0],zone:p.slot?.zone||pref.zone,platform:pref.platform,disclosure:'Review needed',sha:hash}
+}
+function canApprove(meta,checks){
+ return !!(meta.title.trim()&&meta.description.trim()&&meta.sha&&meta.date&&meta.time&&meta.platform&&meta.disclosure!=='Review needed'&&checks.playback&&checks.rights&&checks.audio&&checks.claims)
+}
+function mockDispatch(item,approved,seen,now){
+ if(!approved||item.signature!==approved||item.status!=='Approved')return 'Needs reapproval'
+ if(seen.has(approved))return 'Duplicate blocked'
+ const at=item.meta.date+' '+item.meta.time,here=localParts(now,item.meta.zone),current=here.day+' '+here.time
+ if(current>at)return 'Missed · blocked'
+ if(current<at)return 'Waiting · simulation only'
+ seen.add(approved);return 'Mock accepted · no upload'
+}
+function styleAdvice(x){
+ if(x.views>=10000)return 'Preferred template · try another topic'
+ if(x.views>=5000||x.leads>0)return 'Test this style with a new buyer problem'
+ return 'Review the first two seconds, offer and CTA'
+}
+
+// Encrypted production records are additive. Keep v3's existing key, project and movie stores.
+let desk={prefs:productionDefaults(),items:[],jobs:[],metrics:[]},page='Home',batchDay='',saveDesk=Promise.resolve(),renderJob=null
+const hashOf=async value=>hex(await crypto.subtle.digest('SHA-256',value instanceof Blob?await value.arrayBuffer():typeof value==='string'?utf.encode(value):jsonBytes(value)))
+const putSecret=async(key,value)=>storage('projects','put',await seal(jsonBytes(value),key),key)
+async function getSecret(key){const v=await storage('projects','get',key);return v?JSON.parse(readUTF.decode(await unseal(v,key))):null}
+function commitDesk(){
+ const snapshot=structuredClone(desk)
+ const next=saveDesk.then(()=>putSecret('studio-v1',snapshot))
+ saveDesk=next.catch(()=>toast('Changes not saved. Check browser storage.'))
+ return next
+}
+function today(){return localParts(new Date(),desk.prefs.zone)}
+const safeText=e=>e?.name==='QuotaExceededError'?'Storage limit reached. Download a backup.':e?.message||'Unable to complete the action.'
+const act=(id,fn)=>on(id,async e=>{try{await fn(e)}catch(err){toast(safeText(err))}})
+const dic={Home:'M3 11 12 3 21 11v10h-6v-7H9v7H3z',Editor:paths.film,Queue:'M4 5h16v4H4zM4 13h16v6H4z',Review:'M4 5h16v15H4zM8 12l3 3 5-6',Insights:'M4 20V9m8 11V4m8 16v-7',Settings:paths.sliders}
+Object.assign(paths,dic,{people:'M3 20v-2a6 6 0 0 1 12 0v2M9 4a3 3 0 1 0 .1 0M16 5a3 3 0 0 1 0 6M18 14q4 1 4 6',lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3',arrow:'M4 12h15m-6-6 6 6-6 6',clock:'M12 3a9 9 0 1 0 .01 0M12 7v5l4 2',alert:'M12 3 2 21h20zM12 9v5m0 3v.1'})
+const pill=(txt,cls='')=>'<span class="statusPill '+cls+'">'+esc(txt)+'</span>'
+const smallTime=t=>{if(typeof t!=='string'||!/^([01]\d|2[0-3]):[0-5]\d$/.test(t))return 'Invalid time';let [h,m]=t.split(':');return (+h%12||12)+':'+m+' '+(+h>=12?'PM':'AM')}
+const fmtDay=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})
+const empty=(h,s)=>'<div class="void"><b>'+esc(h)+'</b><p>'+esc(s)+'</p></div>'
+const setMsg=(id,s)=>{if($(id))$(id).textContent=s}
+const settings=()=>desk.prefs
+const grid=(...xs)=>'<div class="fieldGrid">'+xs.join('')+'</div>'
+const view=(name,sub,action='')=>'<div class="sectionHead"><div><h1>'+esc(name)+'</h1><p>'+esc(sub)+'</p></div>'+action+'</div>'
+const card=(title,body)=>'<section class="sheet"><h2>'+esc(title)+'</h2>'+body+'</section>'
+const navActions={Home:homeScreen,Queue:queueScreen,Review:gallery,Insights:insights,Settings:settingsScreen,Editor:editorScreen}
+function editorScreen(){
+ document.body.classList.remove('hub');$('desk').replaceChildren();window.scrollTo(0,0)
+ requestAnimationFrame(()=>{timeline();paint()})
+}
+function studioPage(which='Home'){
+ if(locked||busy)return
+ stop();clearPlayer();releaseThumbs();if($('modal').open)hide()
+ page=which
+ if(which==='Editor')return editorScreen()
+ document.body.classList.add('hub')
+ $('desk').innerHTML='<div class="studioSide"><div class="studioBrand">'+document.querySelector('.identity').innerHTML+'</div><div class="eyebrow">WORKSPACE</div><div class="studioNav">'+Object.keys(dic).map(k=>btn('nav'+k,icon(k)+'<span>'+k+'</span>',which===k?'chosen':'')).join('')+'</div><div class="sidebarTail">'+btn('goTeam',icon('people')+'Team space')+btn('signOut',icon('lock')+'Lock studio')+'</div></div><div class="studioMain"><div class="studioBar"><div class="studioBrand">'+document.querySelector('.identity').innerHTML+'</div><b>HAXIONTECH</b>'+pill(offlineSite?'Local vault':'Private studio')+'<div class="spacer"></div>'+btn('mobileTeam',icon('people')+' Team')+btn('lockNow',icon('lock')+' Lock')+'</div><div id="deskContent"></div></div>'
+ for(const name of Object.keys(dic))on('nav'+name,()=>studioPage(name))
+ for(const k of ['lockNow','signOut'])on(k,()=>$('lock').click())
+ for(const k of ['goTeam','mobileTeam'])on(k,teamLogin)
+ $('desk').scrollTop=0;window.scrollTo(0,0)
+ Promise.resolve(navActions[which]()).catch(e=>{$('deskContent').innerHTML=empty('Could not load this view',safeText(e))})
+}
+async function startStudio(){
+ const old=await getSecret('studio-v1')
+ if(old)desk=old
+ if(/^#connection-(saved|cancelled|failed|expired)$/.test(location.hash)){
+  toast('Connection '+location.hash.slice(12)+' · verify in Settings')
+  history.replaceState(null,'',location.pathname)
+ }
+ batchDay=today().day
+ let interrupted=false
+ for(let j of desk.jobs)if(j.state==='Rendering'){j.state='Interrupted';j.reason='Reopen the job to resume.';interrupted=true}
+ if(interrupted)await commitDesk()
+ studioPage()
+}
+function homeScreen(){
+ const p=settings(),n=today(),rows=planSlots(p,batchDay),next=planSlots(p,n.day).find(r=>r.time>n.time)
+ const current=rows.map(r=>desk.items.find(v=>v.ref===r.ref))
+ const ready=current.filter(Boolean).length,approved=current.filter(v=>v?.status==='Approved').length
+ const due=desk.items.filter(v=>v.status==='In review').length
+ const blockers=[p.paused?'Queue paused':'Manual rendering', 'Publishing off']
+ if(desk.jobs.some(j=>j.state==='Failed'))blockers.push('Render failed')
+ $('deskContent').innerHTML=view('Production studio',fmtDay(n.day)+'  /  '+p.zone,btn('newStory',icon('plus')+'New video','blue'))+
+ '<div class="overview"><section class="hero"><div><div class="eyebrow">TODAY’S PRODUCTION</div><div class="bigNum">'+(batchDay===n.day?ready:planSlots(p,n.day).filter(r=>desk.items.some(v=>v.ref===r.ref)).length)+' <span>/ '+rows.length+'</span></div><span>Videos rendered</span></div><div class="progressDial" id="dial"><span>'+Math.round(100*(batchDay===n.day?ready:planSlots(p,n.day).filter(r=>desk.items.some(v=>v.ref===r.ref)).length)/rows.length)+'%</span></div></section>'+
+ '<section class="tile"><div>'+icon('clock')+' Next planned slot</div><strong>'+smallTime(next?.time||p.slots[0])+'</strong><small>'+(next?'Today':'Tomorrow')+' · No upload scheduled</small></section>'+
+ '<button id="openReview" class="tile"><div>'+icon('Review')+' Awaiting review</div><strong>'+due+'</strong><small>'+desk.items.filter(x=>x.status==='Approved').length+' approved · Review</small></button></div>'+
+ '<div class="notice">'+icon('alert')+'<div>'+blockers.join(' &nbsp;·&nbsp; ')+'<small>Existing campaign is separate. No uploads will run here.</small></div>'+btn('config','Settings')+'</div>'+
+ '<section class="sheet schedule"><div class="between"><div><h2>Production plan</h2><small>'+approved+' approved · Creation at '+smallTime(p.create)+'</small></div><input type="date" id="planDay" aria-label="Plan date" value="'+batchDay+'"></div>'+
+ '<div class="planGrid">'+rows.map((r,i)=>{
+ const v=current[i],job=desk.jobs.find(j=>j.ref===r.ref&&j.state!=='Complete'),late=r.day+' '+r.time<n.day+' '+n.time
+ return '<button id="slot'+i+'" class="slot"><span class="slotTime">'+smallTime(r.time)+'</span><span class="slotIcon c'+r.v+'">'+icon(['clock','wand','image','sliders','people','film'][r.v])+'</span><span class="slotCopy"><b>'+esc(v?.meta.title||job?.title||r.topic||'Choose a topic')+'</b><small>'+esc(r.industry)+' · '+esc(formats[r.f])+'</small></span><span class="modeTag">'+r.kind+' brief</span>'+pill(v?.status||job?.state||(late?'Past slot':'Planned'),v?'ok':'')+icon('arrow')+'</button>'
+ }).join('')+'</div></section><div class="footLine">3D is a creative direction. Import a real 3D render to use it. The built-in renderer is 2D.</div>'
+ $('dial').style.setProperty('--done',$('dial').innerText.trim())
+ $('planDay').onchange=e=>{if(e.target.value){batchDay=e.target.value;homeScreen()}}
+ on('newStory',()=>{studioPage('Editor');planner()});on('config',()=>studioPage('Settings'));on('openReview',()=>studioPage('Review'))
+ rows.forEach((r,i)=>act('slot'+i,()=>current[i]?review(current[i]):brief(r)))
+}
+function brief(r){
+ const p=settings()
+ modal('Plan a video',pill(smallTime(r.time)+' · '+r.kind)+'<h3>'+esc(r.hook)+'</h3>'+input('bIndustry','Business',r.industry)+input('bTopic','Topic',r.topic||'')+select('bFormat','Format',formats,formats[r.f])+area('bScript','Script or leave blank for suggestions','',3000)+input('bLocal','Local context',p.context)+input('bUrl','Authorized website (optional)','',280)+
+ '<p>Opens a new storyboard. The current edit remains in Undo. No upload is scheduled.</p>'+(p.engine==='Gemini Flash-Lite'?check('consentAI','Send this non-confidential brief to Google’s unbilled service for generation.',false):'')+'<p role="status" id="briefState"></p>'+btn('buildStory','Build storyboard','blue'))
+ on('buildStory',async()=>{
+  $('buildStory').disabled=true
+  try{
+   const topic=$('bTopic').value.trim(),industry=$('bIndustry').value.trim(),f=$('bFormat').selectedIndex,manual=$('bScript').value.trim(),context=$('bLocal').value.trim()
+   if(!topic&&!manual&&p.mode==='Manual topic')throw Error('Enter a topic or a script.')
+   let url=$('bUrl').value.trim()
+   if(url){const u=new URL(url.includes('://')?url:'https://'+url);if(!['https:','http:'].includes(u.protocol)||u.username||u.password)throw Error('Use a public URL without account credentials.');url=u.origin}
+   const draft=makeProject(industry,topic,manual,url,f)
+   if(!manual&&p.engine==='Gemini Flash-Lite'){
+    if(!$('consentAI').checked)throw Error('Consent required. Use Local stories for an offline draft.')
+    setMsg('briefState','Generating script…')
+    const answer=await service('gemini','generate',{consent:true,brief:JSON.stringify({topic,industry,format:formats[f],context,language:p.language})})
+    if(!answer.draft)throw Error('Connect an unbilled key in Settings.')
+    draft.scenes.forEach((s,i)=>Object.assign(s,{title:answer.draft.scenes[i].title,caption:answer.draft.scenes[i].caption}))
+    draft.seo=String(answer.draft.seo||draft.name).slice(0,100);draft.tags=String(answer.draft.tags||'').slice(0,450)
+   }else if(!manual&&context){draft.scenes[0].caption=(context+' · '+draft.scenes[0].caption).slice(0,125)}
+   draft.slot={...r,zone:p.zone};draft.localContext=context;draft.theme=p.theme
+   const total=draft.scenes.reduce((a,s)=>a+s.d,0)
+   draft.scenes.forEach(s=>s.d=Math.min(30,Math.max(2,Math.round(s.d*p.seconds/total*10)/10,Math.ceil(s.caption.split(/\s+/).length/3))))
+   if(!$('buildStory'))return
+   await useProject(draft);studioPage('Editor')
+  }catch(e){setMsg('briefState',safeText(e));if($('buildStory'))$('buildStory').disabled=false}
+ })
+}
+function queueScreen(){
+ const p=settings(),local=kinds.includes(precise)
+ $('deskContent').innerHTML=view('Render queue','This browser or an authorized PC must stay awake.',btn('enqueue',icon('plus')+'Queue current edit','blue'))+
+ card('Render availability','<p>'+pill(local?'Smooth WebM ready':kinds.length?'Real-time export only':'No browser encoder',kinds.length?'ok':'')+' '+pill('PC · manual handoff')+'</p><p>Queue snapshots stay encrypted here. For MP4, save a job, run the worker on your PC, then import its receipt and movie. No background PC connection is assumed.</p><code>node worker/render.mjs --health</code><code>node worker/render.mjs job.motion.json</code>'+btn('pauseJobs',p.paused?'Resume queue':'Pause queue'))+
+ card('Jobs','<div id="jobList"></div>')+card('Website capture','<p>Use Media in the editor for an authorized tab. For a PC capture, run the command below on a website you control and import the resulting files.</p><code>node worker/capture.mjs https://your-site.example --authorized</code>')
+ if(!desk.jobs.length)$('jobList').innerHTML=empty('Queue is empty','Queue the open project to preserve its script, assets and timing.')
+ on('enqueue',()=>enqueue());act('pauseJobs',async()=>{p.paused=!p.paused;await commitDesk();queueScreen()})
+ for(const j of desk.jobs){
+  const box=document.createElement('div');box.className='job'
+  box.innerHTML='<b>'+esc(j.title)+'</b>'+pill(j.state)+'<small>'+new Date(j.when).toLocaleString()+' · '+j.tries+'/3 attempts</small><p>'+esc(j.reason||'')+'</p>'
+  function action(name,fn,disabled=false){const b=document.createElement('button');b.textContent=name;b.disabled=disabled;b.onclick=async()=>{try{await fn()}catch(e){setMsg('jobError',safeText(e));toast(safeText(e))}};box.append(b)}
+  const snapshot=()=>getSecret('job/'+j.id)
+  action('Open edit',async()=>{await useProject(await snapshot());studioPage('Editor')})
+  if(j.state!=='Complete'){
+   action('Render here',async()=>{
+    if(p.paused||j.tries>=3)return
+    await useProject(await snapshot());studioPage('Editor');renderJob=j.id;exportMenu()
+   },p.paused||j.tries>=3||!kinds.length)
+   action('Save PC job',async()=>{
+    const s=await snapshot()
+    if(!s.voice)throw Error('Add narration and queue a new version first.')
+    if(s.scenes.some(s=>s.media?.data.startsWith('data:video')))throw Error('Render video clips here, then convert WebM with the worker.')
+    download(new Blob([JSON.stringify(s)],{type:'application/json'}),'job.motion.json')
+    j.state='Awaiting PC';await commitDesk();queueScreen()
+   },p.paused)
+   action('Import PC result',()=>importMovie(j),p.paused)
+  }
+  $('jobList').append(box)
+ }
+}
+async function enqueue(){
+ if(locked||busy)return
+ try{
+  const id=crypto.randomUUID(),copy=structuredClone(project)
+  await ensureSpace(jsonBytes(copy).length)
+  await putSecret('job/'+id,copy)
+  desk.jobs.unshift({id,when:Date.now(),title:project.name,tries:0,state:'Queued',ref:project.slot?.ref||''})
+  await commitDesk();studioPage('Queue')
+ }catch(e){toast(safeText(e))}
+}
+async function jobFinished(id,reason=''){
+ const j=desk.jobs.find(j=>j.id===id)
+ if(!j)return
+ j.state=reason?'Failed':'Complete';j.reason=reason
+ if(id===renderJob)renderJob=null
+ await commitDesk()
+}
+async function ensureSpace(cost){
+ const est=await navigator.storage?.estimate?.()
+ if(est?.quota&&est.usage+cost*1.2>est.quota*.9)throw Error('Storage guard · keep 10% free. Download backups before making space.')
+}
+function importMovie(j){
+ modal('Import PC render','<p>Select the original receipt.json and movie.mp4 together. Both file fingerprints must match the encrypted job.</p><input type="file" multiple id="returned" accept=".json,.mp4"><p id="verification"></p>'+btn('verifyMovie','Verify & save','blue'))
+ on('verifyMovie',async()=>{
+  const [m,r]=['.mp4','.json'].map(ext=>Array.from($('returned').files).find(f=>f.name.endsWith(ext)))
+  try{
+   if(!m||!r||r.size>20000||m.size>200*1048576)throw Error('Choose a receipt and MP4 up to 200 MB.')
+   $('verifyMovie').disabled=true;setMsg('verification','Checking both files…')
+   const receipt=JSON.parse(await r.text()),s=await getSecret('job/'+j.id)
+   if(receipt.inputSHA256!==await hashOf(s)||receipt.outputSHA256!==await hashOf(m))throw Error('Receipt does not match this job and video.')
+   const v=document.createElement('video'),url=URL.createObjectURL(m)
+   try{await new Promise((ok,no)=>{v.onloadedmetadata=ok;v.onerror=()=>no(Error('This browser cannot decode the MP4.'));v.src=url})
+    if(v.videoWidth!==1080||v.videoHeight!==1920||Math.abs(v.duration-s.scenes.reduce((a,b)=>a+b.d,0))>.25)throw Error('Unexpected size or duration.')
+    await storeRender(m,'movie.mp4',v.duration,s,j.id)
+   }finally{URL.revokeObjectURL(url)}
+  }catch(e){setMsg('verification',safeText(e));if($('verifyMovie'))$('verifyMovie').disabled=false}
+ })
+}
+let galleryDay='',thumbURLs=[],watcher
+function releaseThumbs(){
+ watcher?.disconnect()
+ for(let url of thumbURLs)URL.revokeObjectURL(url)
+ thumbURLs=[]
+}
+async function videoFile(id){
+ const data=await storage('videos','get',id)
+ if(!data)throw Error('This video is no longer in this browser.')
+ const meta=JSON.parse(readUTF.decode(await unseal(data.meta,'info/'+id)))
+ return new Blob([await unseal(data.video,'video/'+id)],{type:meta.type})
+}
+async function gallery(){
+ releaseThumbs()
+ const ids=(await storage('videos','getAllKeys')).reverse(),local=desk.items.filter(v=>ids.includes(v.id))
+ if(page!=='Review')return
+ const rows=local.filter(v=>!galleryDay||galleryDay===v.meta.date)
+ $('deskContent').innerHTML=view('Review room','Review by planned date. Approved versions stay private.',btn('allLibrary','All saved videos'))+
+ '<div class="between filter"><input aria-label="Review date" type="date" id="filterDay" value="'+galleryDay+'">'+btn('clearFilter','All dates')+'</div><div id="screenings" class="screenings"></div>'
+ on('allLibrary',library);on('clearFilter',()=>{galleryDay='';gallery()});$('filterDay').onchange=e=>{galleryDay=e.target.value;gallery()}
+ if(!rows.length)$('screenings').innerHTML=empty('No versions for review','Export a movie to start review. Earlier exports are under All saved videos.')
+ watcher=new IntersectionObserver(entries=>entries.forEach(async({target,isIntersecting})=>{
+  if(!isIntersecting||target.hasAttribute('src'))return
+  watcher.unobserve(target)
+  try{const file=await videoFile(target.dataset.key);if(!target.isConnected)return
+   const url=URL.createObjectURL(file);thumbURLs.push(url);target.src=url+'#t=0.7'
+  }catch{target.replaceWith('Preview unavailable')}
+ }))
+ for(const v of rows){
+  const tile=document.createElement('section');tile.className='sheet screening'
+  tile.innerHTML='<video muted playsinline controls preload="metadata"></video><div>'+pill(v.status,v.status==='Approved'?'ok':'')+'<h3>'+esc(v.meta.title)+'</h3><p>'+esc(fmtDay(v.meta.date))+' · '+smallTime(v.meta.time)+'<br>'+esc(v.meta.zone)+'<br>'+esc(v.meta.platform)+'</p><button>Review version</button></div>'
+  $('screenings').append(tile);const video=tile.querySelector('video');video.dataset.key=v.id;watcher.observe(video)
+  tile.querySelector('button').onclick=()=>review(v)
+ }
+}
+async function review(v){
+ try{
+ clearPlayer();stop();document.querySelectorAll('#desk video').forEach(x=>x.pause())
+ const file=await videoFile(v.id),snap=await getSecret('version/'+v.id)
+ if(await hashOf(file)!==v.meta.sha||await hashOf(snap)!==v.projectHash)throw Error('Verification failed. Export a new version.')
+ const m=v.meta,signature=await hashOf({meta:m,project:v.projectHash})
+ if(v.approval&&signature!==v.approval){v.approval=null;v.status='In review';await commitDesk()}
+ archiveURL=URL.createObjectURL(file)
+ const zoneSet=Array.from(new Set([m.zone,...zones]))
+ modal('Review version',pill(v.status)+'<video id="archivePlayer" playsinline controls src="'+archiveURL+'"></video><p>'+esc(v.name)+' · '+v.seconds.toFixed(1)+'s · '+m.sha.slice(0,12)+'…</p>'+
+ '<div class="pair"><a download="'+esc(v.name)+'" href="'+archiveURL+'">Download video</a>'+btn('saveSnapshot','Project file')+'</div>'+
+ '<details><summary>Script and version history</summary>'+snap.scenes.map(s=>'<p>'+esc(s.narration??s.caption)+'</p>').join('')+v.history.map(h=>'<p>'+esc(h.status+' · '+new Date(h.at).toLocaleString()+' · '+h.meta.title)+'</p>').join('')+'</details>'+
+ input('seoTitle','Title',m.title,100)+area('seoCopy','Final description / caption',m.description,1500)+input('seoTags','Tags',m.tags,450)+grid(input('seoDate','Date',m.date,10,'type="date"'),input('seoTime','Slot',m.time,5,'type="time"'))+
+ select('seoZone','Time zone',zoneSet,m.zone)+select('seoPlatform','Platform',platforms,m.platform)+select('seoAI','AI disclosure',['Review needed','Disclose synthetic media','Disclosure not required after review'],m.disclosure)+
+ check('seen','I reviewed the complete video and mobile layout.',false)+check('heard','I checked narration, sync and audio levels.',false)+check('licensed','I verified commercial rights for every asset and voice.',false)+check('facts','I verified claims, CTA and platform disclosure.',false)+
+ '<p id="reviewMessage">Editing metadata cancels approval. Approval does not upload anything.</p>'+btn('saveMeta','Save metadata')+btn('approve',offlineSite?'Simulate approval':'Approve exact version','blue')+btn('reject','Reject & edit')+btn('simulate','Test publish gate')+btn('submitTeam','Share metadata with team'))
+ const read=()=>({title:$('seoTitle').value.trim(),description:$('seoCopy').value.trim(),tags:$('seoTags').value.trim(),date:$('seoDate').value,time:$('seoTime').value,zone:$('seoZone').value,platform:$('seoPlatform').value,disclosure:$('seoAI').value,sha:m.sha})
+ async function update(status){
+  const next=read(),checks={playback:$('seen').checked,audio:$('heard').checked,rights:$('licensed').checked,claims:$('facts').checked}
+  if(!next.date||!next.time||!next.title)throw Error('Choose a title, date and time.')
+  const approve=status==='Approved'
+  if(approve&&!canApprove(next,checks))throw Error('Complete all checks, description and AI disclosure first.')
+  if(approve&&next.date+' '+next.time<=Object.values(localParts(new Date(),next.zone)).join(' '))throw Error('This slot has passed or started. Choose a future time yourself.')
+  const sig=await hashOf({meta:next,project:v.projectHash})
+  v.history.push({at:Date.now(),meta:v.meta,status:v.status,approval:v.approval})
+  v.meta=next;v.ref=next.date+'/'+next.time+'/'+next.zone;v.status=approve&&offlineSite?'Simulated':status;v.approval=approve?sig:null;v.checks=checks
+  await commitDesk()
+ }
+ function bind(id,fn){on(id,async()=>{try{await fn()}catch(e){setMsg('reviewMessage',safeText(e))}})}
+ bind('saveMeta',async()=>{await update('In review');studioPage('Review')})
+ bind('approve',async()=>{await update('Approved');studioPage('Review');toast(offlineSite?'Simulation only':'Approved locally · no upload')})
+ bind('reject',async()=>{await update('Rejected');await useProject(snap);studioPage('Editor')})
+ bind('simulate',async()=>{
+  const now=read()
+  const simulated=new Set(desk.simulated||[])
+  const result=mockDispatch({...v,status:v.status==='Simulated'?'Approved':v.status,meta:now,signature:await hashOf({meta:now,project:v.projectHash})},v.approval,simulated,new Date())
+  desk.simulated=Array.from(simulated);await commitDesk()
+  setMsg('reviewMessage',result)
+ })
+ bind('submitTeam',async()=>{
+  if(JSON.stringify(m)!==JSON.stringify(read()))throw Error('Save the revised metadata first.')
+  if(!confirm('Send this version’s script, metadata and fingerprints to invited team members? No video will be uploaded.'))return
+  await teamRequest('submit',{hash:m.sha,details:{...m,projectHash:v.projectHash,script:snap.scenes.map(s=>s.narration??s.caption)}})
+  setMsg('reviewMessage','Shared this exact version with the team.')
+ })
+ on('saveSnapshot',()=>download(new Blob([JSON.stringify(snap)],{type:'application/json'}),'version.motion.json'))
+ }catch(e){toast(safeText(e))}
+}
+const zones=Intl.supportedValuesOf?['UTC','Asia/Kolkata',...Intl.supportedValuesOf('timeZone').filter(t=>t!=='Asia/Kolkata')]:['Asia/Kolkata','UTC','Asia/Dubai','Europe/London','America/New_York']
+const platforms=['YouTube + Instagram','YouTube','Instagram']
+async function service(provider,action,payload={}){
+ if(offlineSite)throw Error('This integration needs the private hosted app.')
+ const endpoint=['Drive','YouTube','Instagram'].includes(provider)?'connections':'services'
+ const res=await fetch('/.netlify/functions/'+endpoint,{method:'POST',redirect:'error',cache:'no-store',headers:{'Content-Type':'application/json','X-Motion-Service':'1'},body:JSON.stringify({action,provider,...payload})})
+ if(res.ok&&res.headers.get('content-type')?.startsWith('audio/'))return res.blob()
+ const v=await res.json().catch(()=>({}))
+ if(!res.ok)throw Error(v.error||'HTTP '+res.status)
+ return v
+}
+function settingsScreen(){
+ const p=settings()
+ $('deskContent').innerHTML=view('Settings','Saved encrypted in this browser. No schedule runs automatically.',btn('savePrefs','Save settings','blue'))+
+ '<div class="settingsGrid">'+card('Production schedule',grid(input('numDaily','Videos per day',p.count,2,'type="number" min="1" max="12"'),input('createAt','Creation reminder',p.create,5,'type="time"'))+select('tz','Time zone',zones,p.zone)+input('times','Slots in order · 24-hour, comma separated',p.slots.join(', '),100)+grid(input('durationPref','Target seconds',p.seconds,3,'type="number" min="10" max="180"'),select('dimension','Direction',['Alternate 2D / 3D','2D','3D'],p.dimension))+select('channels','Publishing targets',platforms,p.platform)+check('suspend','Pause render queue',p.paused)+'<small>Planning only. Owner review is mandatory. Missed slots remain missed.</small>')+
+ card('Story and voice',grid(select('strategy','Topics',['Automatic suggestions','Manual topic'],p.mode),select('engine','Writer',['Local stories','Gemini Flash-Lite'],p.engine))+input('fixedTopic','Manual topic',p.topic,80)+input('localMarket','Local context',p.context,65)+select('storyFormat','Format',['Daily rotation',...formats],p.format)+grid(input('lang','Script language',p.language,40),select('theme','Title accent',['Royal blue','Deep royal','Cobalt'],p.theme))+grid(select('vox','English Kokoro voice',['am_michael','am_adam','bm_george'],p.voice),select('speed','Pace',['0.95','1.05','1.15'],p.pace))+grid(input('char','Character',p.character,40),input('mood','Emotion',p.emotion,40),input('age','Age range',p.age,30),input('gender','Gender',p.gender,30))+input('fishID','Authorized Fish voice ID · testing only',p.fishVoice,32)+'<small>Local scripts are English templates. Casting notes guide the speaker. For other languages or character performances, import an authorized recording.</small>')+
+ card('Connected services','<div id="providers"></div><small>Only use keys for unbilled projects. Google may review unpaid data. Never submit personal or client details. Fish free audio stays outside exports. Exact remaining quota is unavailable without provider data.</small>')+
+ card('Worker and storage','<p>Browser · '+esc(kinds.join(' / ')||'Checking codecs')+'</p><p id="storageInfo">Checking local storage…</p><p>PC mode · manual handoff. Run the health check in Queue. Sleeping devices cannot render.</p><p>Supabase and hosting usage are not connected to this meter. Cloud media uploads are disabled.</p>'+btn('workerLink','Open queue')+btn('accountLink','Team login'))+
+ card('Publishing and Drive','<p>Connect a professional account for access tests. Uploads and scheduling are disabled.</p><div id="socials"></div><p>Save edits before consent. Returning from a provider locks your studio. No campaign switch is active.</p>')+'</div><p id="prefState" role="status"></p>'
+ for(const name of ['YouTube','Instagram','Drive']){
+  const el=document.createElement('div');el.className='provider'
+  el.innerHTML='<b>'+name+'</b><small id="'+name+'State">Checking…</small>'+btn(name+'Manage','Manage')
+  $('socials').append(el)
+  service(name,'status').then(x=>setMsg(name+'State',x.message)).catch(e=>setMsg(name+'State',safeText(e)))
+  on(name+'Manage',()=>{
+   const permission={YouTube:'View your YouTube channel and upload videos',Instagram:'Read professional account details and publish media',Drive:'Read and manage only files opened with or created by this app'}[name]
+   modal(name+' access','<p>'+permission+'. Consent is separate from publication approval. This build only checks access. Removing the stored grant disconnects this app. Revoke the authorization separately in your provider account.</p>'+btn('oauthGo','Connect or replace','blue')+btn('oauthTest','Test access')+btn('oauthDrop','Disconnect')+'<p role="status" id="oauthState"></p>')
+   for(const [id,action] of [['oauthGo','start'],['oauthTest','test'],['oauthDrop','disconnect']])on(id,async()=>{
+    if(action==='disconnect'&&!confirm('Remove the stored '+name+' grant?'))return
+    if(action==='start'&&!confirm('Leave Motion Forge for '+name+' consent? Save your work first.'))return
+    const control=$(id);control.disabled=true;setMsg('oauthState','Checking private connection…')
+    try{
+     const x=await service(name,action)
+     if(x.target){await persistProject(++rev);await saveDesk;if($('saved').textContent==='Save project file')throw Error('Save your project before connecting.');location.assign(x.target);return}
+     setMsg('oauthState',x.message);setMsg(name+'State',x.message)
+    }catch(err){setMsg('oauthState',safeText(err))}finally{control.disabled=false}
+   })
+  })
+ }
+ on('workerLink',()=>studioPage('Queue'));on('accountLink',teamLogin)
+ navigator.storage?.estimate?.().then(x=>setMsg('storageInfo','Browser storage · '+(x.usage/1048576).toFixed(1)+' MB used of '+(x.quota/1048576).toFixed(0)+' MB estimated. Saves stop at 90%.')).catch(()=>setMsg('storageInfo','Storage estimate unavailable.'))
+ if(!navigator.storage?.estimate)setMsg('storageInfo','Storage estimate unavailable.')
+ for(const [provider,label] of [['gemini','Gemini 3.1 Flash-Lite'],['fish','Fish s3-pro-free']]){
+  const el=document.createElement('div');el.className='provider'
+  el.innerHTML='<b>'+label+'</b><small id="'+provider+'Message">Checking…</small>'+btn(provider+'Manage','Manage')
+  $('providers').append(el)
+  service(provider,'status').then(x=>setMsg(provider+'Message',x.stored?'Key •••• saved':'No key saved')).catch(e=>setMsg(provider+'Message',safeText(e)))
+  on(provider+'Manage',()=>manage(provider,label))
+ }
+ on('savePrefs',async()=>{
+  const val=id=>$(id).value.trim(),count=+val('numDaily'),slots=val('times').split(',').map(x=>x.trim()),seconds=+val('durationPref')
+  if(!Number.isInteger(count)||count<1||count>12||count!==slots.length||slots.some((x,i)=>!/^([01]\d|2[0-3]):[0-5]\d$/.test(x)||i>0&&x<=slots[i-1])||!val('createAt'))return toast('Use 1–12 ordered, distinct HH:MM slots matching your count.')
+  if(!Number.isInteger(seconds)||seconds<10||seconds>180||!val('lang')||!/^([a-f0-9]{32})?$/i.test(val('fishID')))return toast('Check duration, language and voice ID.')
+  const old=desk.prefs
+  desk.prefs={...old,count,slots,seconds,paused:$('suspend').checked}
+  for(const [key,id] of Object.entries({create:'createAt',zone:'tz',mode:'strategy',dimension:'dimension',language:'lang',voice:'vox',pace:'speed',theme:'theme',platform:'channels',topic:'fixedTopic',context:'localMarket',format:'storyFormat',engine:'engine',character:'char',emotion:'mood',age:'age',gender:'gender',fishVoice:'fishID'}))desk.prefs[key]=val(id)
+  try{await commitDesk();batchDay=today().day;toast('Settings saved · existing versions unchanged')}catch{desk.prefs=old}
+ })
+}
+function manage(provider,label){
+ modal(label,'<p>Hosted owner only. Use a free-only project. Saving replaces the previous key. Remove deletes the stored copy. Revoke the original at the provider.</p>'+input('serviceKey','New key','',512,'type="password" autocomplete="off"')+check('freeOnly','I verified no billing and consent to this request.',false)+(provider==='fish'?area('audition','Personal test text','A quiet morning in the hills.',240):'')+btn('saveKey','Save or replace','blue')+btn('testKey',provider==='fish'?'Audition free model':'Test model access')+btn('dropKey','Remove key')+'<p id="serviceStatus" role="status"></p><div id="audioTest"></div>')
+ for(const [id,cmd] of [['saveKey','save'],['testKey','test'],['dropKey','disconnect']])on(id,async()=>{
+  if(cmd==='disconnect'&&!confirm('Remove this saved key from Motion Forge?'))return
+  const key=$('serviceKey').value.trim();$('serviceKey').value=''
+  if(cmd!=='disconnect'&&!$('freeOnly').checked)return setMsg('serviceStatus','Confirm the free-only project first.')
+  try{
+   $(id).disabled=true;setMsg('serviceStatus','Contacting the private service…')
+   const res=await service(provider,cmd,{key:cmd==='save'?key:undefined,consent:true,text:$('audition')?.value,voice:settings().fishVoice})
+   if(!$('serviceStatus'))return
+   if(res instanceof Blob){clearPlayer();archiveURL=URL.createObjectURL(res);$('audioTest').innerHTML='<audio controls src="'+archiveURL+'"></audio>';setMsg('serviceStatus','Personal test only.')}
+   else setMsg('serviceStatus',res.accessible?'Model accessible. Billing and quota not verified.':res.stored?'Stored on server.':'No key stored.')
+   if(page==='Settings')setMsg(provider+'Message',cmd==='disconnect'?'No key saved':res.stored?'Key •••• saved':'Check provider quota directly.')
+  }catch(e){setMsg('serviceStatus',safeText(e))}finally{if($(id))$(id).disabled=false}
+ })
+}
+function insights(){
+ const opts=desk.items.map((x,i)=>(i+1)+' · '+x.meta.title)
+ $('deskContent').innerHTML=view('Insights','Use verified native reports at 24 or 48 hours. Missing metrics stay blank.')+
+ (opts.length?card('Record a native snapshot',select('statItem','Video',opts,opts[0])+grid(select('statSite','Platform',['YouTube','Instagram'],'YouTube'),select('statAge','Window',['24 h','48 h'],'24 h'))+input('statID','Native post ID','',120)+grid(...['Views','Reach','Retention %','Engagements','Inquiries','Qualified leads'].map((n,i)=>input('metric'+i,n,'',15,'type="number" min="0"')))+check('verifiedStat','Copied from a verified report or inquiry log.',false)+btn('saveStat','Record snapshot','blue')):empty('No measured videos','Your exported versions will appear here. No sample performance is shown.'))+'<div id="trends"></div>'
+ const peak=Math.max(1,...desk.metrics.map(x=>x.views||0))
+ for(const v of desk.metrics){
+  const div=document.createElement('section');div.className='sheet'
+  div.innerHTML='<b>'+esc(v.title)+'</b><p>'+esc(v.site+' · '+v.age+' · '+v.native)+' · Manual entry</p>'+(v.views!==null?'<div class="chartBar"><span style="width:'+v.views/peak*100+'%"></span></div>':'')+
+  '<p>'+['views','reach','retention','engagements','inquiries','leads'].filter(k=>v[k]!=null).map(k=>esc(k)+' '+v[k]+(k==='retention'?'%':'')).join(' · ')+'</p><b>'+esc(v.views===null&&!v.leads?'Views unavailable':styleAdvice(v))+'</b>'
+  $('trends').append(div)
+ }
+ if(opts.length)act('saveStat',async()=>{
+  const item=desk.items[$('statItem').selectedIndex],site=$('statSite').value,age=$('statAge').value,native=$('statID').value.trim()
+  const nums=Array.from({length:6},(_,i)=>$('metric'+i).value===''?null:+$('metric'+i).value)
+  if(!native||!$('verifiedStat').checked||nums.every(x=>x===null)||nums.some((x,i)=>x!==null&&(x<0||!Number.isFinite(x)||(i===2?x>100:!Number.isInteger(x)))))throw Error('Check the post ID, metrics and source.')
+  let [views,reach,retention,engagements,inquiries,leads]=nums
+  desk.metrics.unshift({id:item.id,title:item.meta.title,site,age,native,views,reach,retention,engagements,inquiries,leads})
+  await commitDesk();insights()
+ })
+}
+async function teamRequest(action,body={}){
+ if(offlineSite)throw Error('Team sign-in requires the private Netlify site.')
+ const res=await fetch('/.netlify/functions/team',{method:'POST',cache:'no-store',redirect:'error',headers:{'Content-Type':'application/json','X-Motion-Team':'1'},body:JSON.stringify({action,...body})})
+ const data=await res.json().catch(()=>({}))
+ if(!res.ok)throw Error(data.error||'Team session unavailable · HTTP '+res.status)
+ return data
+}
+function teamLogin(){
+ if(offlineSite){if(locked)setMsg('accessState','Team access is on the private Netlify site.');else toast('Team access is on the private Netlify site.');return}
+ modal('Team space','<p>Invite-only Supabase account. The owner vault remains separate. Never enter the owner vault password here.</p>'+input('tMail','Invited email','',254,'type="email" autocomplete="username"')+input('tPass','Team password','',256,'type="password" autocomplete="current-password"')+btn('tLogin','Sign in','blue')+'<details><summary>Accept an invitation</summary><p>Enter the invitation token from your email and choose a team password of at least 15 characters above.</p>'+input('tToken','Invitation token','',512,'type="password" autocomplete="off"')+btn('tAccept','Accept invitation')+'</details>'+btn('resumeTeam','Open signed-in team space')+'<p id="tStatus"></p>')
+ for(const [id,cmd] of [['tLogin','login'],['tAccept','invite'],['resumeTeam','list']])on(id,async()=>{
+  const data={email:$('tMail').value.trim(),password:$('tPass').value,token:$('tToken').value}
+  $('tPass').value=$('tToken').value=''
+  setMsg('tStatus','Checking team access…')
+  try{const answer=await teamRequest(cmd,cmd==='list'?{}:data);if($('tStatus'))teamBoard(answer)}catch(e){setMsg('tStatus',safeText(e))}
+ })
+}
+function teamBoard(data){
+ const {role,versions,decisions,jobs}=data
+ modal('Team space',pill(role)+'<p>Private metadata only. Use the encrypted local copy to play a matching movie. No native upload is connected.</p>'+btn('tOut','Sign out of team space')+
+ (role!=='viewer'?input('taskTitle','Request a render','',120)+btn('requestJob','Add team job'):'')+
+ '<p id="teamNote"></p><h3>Job requests</h3>'+jobs.map(j=>'<p>'+esc(j.title)+' · '+esc(j.stage)+'</p>').join('')+'<h3>Latest versions</h3><div id="teamVersions"></div>')
+ on('tOut',async()=>{try{await teamRequest('logout');hide()}catch(e){setMsg('teamNote',safeText(e))}})
+ async function command(action,body){try{teamBoard(await teamRequest(action,body))}catch(e){setMsg('teamNote',safeText(e))}}
+ if($('requestJob'))on('requestJob',()=>command('queue',{title:$('taskTitle').value.trim()}))
+ for(const v of versions){
+  const el=document.createElement('div'),m=v.details
+  const match=desk.items.find(i=>i.meta.sha===v.file_sha&&i.projectHash===m.projectHash&&Object.keys(i.meta).every(k=>i.meta[k]===m[k]))
+  el.className='job';el.innerHTML='<b>'+esc(m.title)+'</b>'+pill(decisions.find(d=>d.version_id===v.id)?.decision||'In review')+'<p>'+esc([m.description,m.tags,m.platform,m.date,m.time,m.zone,m.disclosure].join(' · '))+'</p><small>'+esc(v.file_sha)+'</small><details><summary>Script</summary><p>'+esc(String(m.script||''))+'</p></details>'
+  if(match&&!locked){const b=document.createElement('button');b.textContent='Play local version';b.onclick=()=>review(match);el.append(b)}
+  if(role==='owner'){
+   for(let decision of ['approved','rejected']){
+    if(decision==='approved'&&(!match||match.status!=='Approved'||locked))continue
+    let b=document.createElement('button');b.textContent=decision==='approved'?'Confirm reviewed version':'Reject version'
+    b.onclick=()=>{if(confirm('Record this version as '+decision+'? No upload.'))command('decide',{id:v.id,decision,checked:decision==='approved'})}
+    el.append(b)
+   }
+  }
+  $('teamVersions').append(el)
+ }
+ if(!versions.length)$('teamVersions').textContent='No team versions shared.'
+}
+on('accessTeam',teamLogin)
+on('dashboard',()=>studioPage())
+on('addQueue',enqueue)
 
 // Video frames get exact presentation times. Slower machines take longer instead of dropping frames.
 const fps=30, opusOptions={codec:'opus',sampleRate:48000,numberOfChannels:2,bitrate:160000}
@@ -834,7 +1640,9 @@ async function offlineRender(w){
   if(lastURL)URL.revokeObjectURL(lastURL)
   lastBlob=file;lastURL=URL.createObjectURL(file);lastName=fname()+'.webm'
   modal('Video ready','<video id="result" controls playsinline src="'+lastURL+'"></video><p>'+w+' × '+w*16/9+' · '+count+' frames · '+(file.size/1048576).toFixed(1)+' MB</p><a class="blue wide" href="'+lastURL+'" download="'+lastName+'">'+icon('download')+' Download WEBM</a>')
+  storeRender(file,lastName,seconds)
  }catch(e){
+  jobFinished(renderJob,cancelled?'Cancelled':e.message)
   if(cancelled)hide()
   else modal('Render stopped','<p>'+esc(e.message)+'</p><p>Try 720p or a real-time recording option.</p>'+btn('retry','Back to export'))
  }finally{
@@ -856,14 +1664,18 @@ let lastURL='',lastName='',lastBlob=null
 function fname(){return project.name.replace(/[^\w-]+/g,'_').slice(0,48)||'MotionForge'}
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
 function files(){
- modal('Projects','<p>The last edit is saved on this browser when storage is available. On shared computers use a private window, save your project file and close all private tabs when finished. It includes imported media and audio.</p>'+btn('store','Save project file','blue')+btn('open','Open project file')+btn('loadExample','Load pizza example')+btn('newp','Create storyboard')+(lastURL?'<a href="'+lastURL+'" download="'+lastName+'">Download last render</a>':'')+'<div class="sub"><h3>Motion Forge · HAXIONTECH</h3><p>Editing and rendering stay local. Optional voice tools explain each network request. No automatic publishing. Media and browser storage limits apply. Check rights and factual claims before sharing.</p></div>')
+ modal('Projects','<p>The last edit is saved on this browser when storage is available. On shared computers use a private window, save your project file and close all private tabs when finished. It includes imported media and audio.</p>'+btn('library2','Saved videos')+btn('store','Save project file','blue')+btn('open','Open project file')+btn('loadExample','Load pizza example')+btn('newp','Create storyboard')+(lastURL?'<a href="'+lastURL+'" download="'+lastName+'">Download last render</a>':'')+'<div class="sub"><h3>Motion Forge · HAXIONTECH</h3><p>Editing and rendering stay local. Optional voice tools explain each network request. No automatic publishing. Media and browser storage limits apply. Check rights and factual claims before sharing.</p></div>')
  on('store',()=>{download(new Blob([JSON.stringify(project)],{type:'application/json'}),fname()+'.motion.json');hide()})
  on('open',()=>{hide();pick('.json',async f=>{if(f.size>150*1024*1024)throw Error('Project exceeds 150 MB.');await useProject(JSON.parse(await f.text()))})})
- on('newp',planner);on('loadExample',()=>useProject(base())); 
+ on('library2',library);on('newp',planner);on('loadExample',()=>useProject(base())); 
 }
 on('files',files)
 async function useProject(p,first=false){
  if(typeof p?.demo!=='boolean'||!Number.isInteger(p.format)||p.format<0||p.format>=formats.length||p?.version!==1||!Array.isArray(p.scenes)||!p.scenes.length||p.scenes.length>24||p.scenes.some(s=>s.narration!=null&&(typeof s.narration!=='string'||s.narration.length>240)||!shots.includes(s.shot)||![s.name,s.title,s.caption].every(x=>typeof x==='string'&&x.length<=240)||!Number.isFinite(s.d)||s.d<2||s.d>30||!Number.isFinite(s.offset)||s.offset<0)||!['name','industry','brand','topic','url','action','detail','time','result'].every(k=>typeof p[k]==='string'&&p[k].length<=320)||![p.bed,p.gain].every(v=>Number.isFinite(v)&&v>=0&&v<=1))throw Error('Invalid MotionForge project.')
+ if(p.slot!=null){
+  const {day,time,zone}=p.slot
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||typeof day!=='string'||typeof time!=='string'||!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)||!zones.includes(zone)||p.slot.ref!==day+'/'+time+'/'+zone)throw Error('Invalid project slot.')
+ }
  for(let a of [p.music,p.voice])await loadMedia(a,'audio')
  for(let s of p.scenes)await loadMedia(s.media)
  if(p.voice&&typeof p.voiceLayout!=='string')p.voiceLayout=voiceLayout(p)
@@ -871,7 +1683,7 @@ async function useProject(p,first=false){
 }
 function exportMenu(){
  const missing=project.scenes.some(s=>['Phone frame','Full frame'].includes(s.shot)&&!s.media)
- let notes=[]
+ let notes=['Exports save encrypted in Videos on this browser. Download a backup before clearing site data.']
  if(!project.voice||!project.gain)notes.push('No narration. Add a cleared recording under Audio if needed.')
  else if(project.voiceLayout&&project.voiceLayout!==voiceLayout(project))notes.push('You edited the story after adding narration. Check sync or generate a new voice track before exporting.')
  else if(buffers.get(project.voice.data)?.duration>duration()+.05)notes.push('The voice track extends past the end and will be trimmed.')
@@ -883,7 +1695,13 @@ function exportMenu(){
 }
 on('export',exportMenu)
 $('modal').oncancel=e=>{if(busy)e.preventDefault()}
+$('modal').addEventListener('close',()=>{if(!busy&&renderJob&&!$('modal').open)renderJob=null})
 async function render(){
+ if(renderJob){
+  const j=desk.jobs.find(x=>x.id===renderJob)
+  if(!j||j.tries>=3||settings().paused){renderJob=null;hide();return}
+  j.tries++;j.state='Rendering';j.reason='';commitDesk().catch(()=>{})
+ }
  const canvas=$('preview'),w=parseInt($('res').value),mime=$('codec').value,blobs=[]
  if(mime===precise)return offlineRender(w)
  let stream,r,cancelled=false,finished=false,problem=''
@@ -892,13 +1710,14 @@ async function render(){
   if(finished)return;finished=true;stop();busy=false;$('close').disabled=false
   stream?.getVideoTracks().forEach(t=>t.stop())
   canvas.width=720;canvas.height=1280;sel=0;pos=0;highlight();panel();paint()
-  if(problem)return modal('Render stopped','<p>'+esc(problem)+'</p>'+btn('retry','Back to export'))
+  if(problem||cancelled||!blobs.length)jobFinished(renderJob,problem||'No completed movie');if(problem)return modal('Render stopped','<p>'+esc(problem)+'</p>'+btn('retry','Back to export'))
   if(cancelled)return hide()
   let file=new Blob(blobs,{type:mime.split(';')[0]})
   if(!file.size)return modal('Empty recording','<p>Try WebM or a lower resolution.</p>')
   if(lastURL)URL.revokeObjectURL(lastURL)
   lastBlob=file;lastURL=URL.createObjectURL(file);lastName=fname()+'.'+(mime.startsWith('video/mp4')?'mp4':'webm')
   modal('Video ready','<video id="result" controls playsinline src="'+lastURL+'"></video><p>'+w+' × '+w*16/9+' · '+(file.size/1048576).toFixed(1)+' MB · Review before sharing.</p><a class="blue wide" href="'+lastURL+'" download="'+lastName+'">'+icon('download')+' Download '+lastName.split('.').pop().toUpperCase()+'</a>')
+  storeRender(file,lastName,duration())
  }
  try{
  await sound().resume();stop();canvas.width=w;canvas.height=w*16/9;pos=0;sel=0;highlight();paint()
@@ -915,12 +1734,14 @@ async function render(){
 $('content').addEventListener('click',e=>{if(e.target.id==='retry')exportMenu()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){if(busy&&$('cancel')){$('cancel').click();toast('Render cancelled because the tab was hidden.')}else stop()}})
 async function init(){
- await Promise.all([oven.decode(),detect()]);db=await openDB()
- let p
- if(db)p=await new Promise(ok=>{let r=db.transaction('projects').objectStore('projects').get('latest');r.onsuccess=()=>ok(r.result);r.onerror=()=>ok()})
- try{await useProject(p||project,true)}catch(e){toast('Could not load project audio or media. '+e.message);project=base();project.music=null;project.voice=null;timeline();paint();panel()}
+ await Promise.all([oven.decode(),detect()])
+ const stored=await storage('projects','get','latest')
+ // Adopt the unencrypted v2 draft only after a successful first unlock.
+ // A failed decrypt must never replace an existing project with the demo.
+ const p=stored?.body?JSON.parse(readUTF.decode(await unseal(stored,'latest'))):stored
+ await useProject(p||project,true)
 }
-init().catch(e=>toast(e.message))
+access()
 
 // Provide another explicit way to save when a browser or embedded viewer blocks anchor downloads.
 const watchResult=new MutationObserver(()=>{

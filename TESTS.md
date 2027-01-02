@@ -1,5 +1,19 @@
 # MotionForge AI · release checks
 
+## Studio v4
+
+- Chrome at 390 CSS pixels with disposable local credentials checked unlock, rejected password, settings persistence after reload, slot selection, queue, short WebM export, review gating and metadata changes. Android hardware and the live owner session remain untested.
+- A full 30-second private example using the existing narrated restaurant project rendered with the PC worker. FFmpeg decoded 900 frames, 1080 × 1920, 30 fps, H.264 and stereo 48 kHz AAC. Audio peak measured −3.7 dB. Checked representative frames and reuse of completed output. The sample shows a fictional interface. No commercial clearance is implied.
+- Tested a Blender device still. No full Blender sequence or live Playwright interaction test. Browser PC receipt import still needs device verification.
+- Tested the SQL migration against isolated PostgreSQL via PGlite with simulated auth claims, including all four roles, a nonmember and storage restrictions. Mocked API session, OAuth and provider dispatch tests never connected external accounts. Real invite delivery, quotas, paid-plan exclusions, voice casting, account eligibility, live tokens, media publishing and native metrics remain unverified.
+
+## Previous private release
+
+- Desktop Chrome on localhost in a 390 px frame with disposable test data created a password, edited the timeline and exported two seconds of WebM. The editor saved the video, locked, rejected an incorrect password, reopened the correct project and decrypted the saved video. The restored bytes matched the export exactly.
+- A mocked Netlify test covered the team owner, missing sign-in, wrong ID, invalid origin, invalid record, setup only once and retrieval of the encrypted record. The real first-password setup is reserved for the owner. No real password was entered.
+- This release has not been tested on a physical Android device. Browser data is local and subject to storage pressure and clearing. Cloud video sync and automated workflows are outside this update.
+- Earlier checks below describe the preceding editor releases.
+
 ## Original renderer checks
 
 - Desktop Linux Chrome rendered the editor over a localhost origin. Checked the controls in a 390-pixel-wide browser frame. The mock devices are 2D canvas graphics.

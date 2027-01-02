@@ -18,3 +18,28 @@ dialog{border:none;box-shadow:0 20px 80px #182a562f;border-radius:18px;width:min
 details summary{cursor:pointer;font-weight:600;padding:10px 0}#voiceStatus,#fishResult{overflow-wrap:anywhere}
 #studio{background:#eff4ff;color:var(--b);border-color:#dbe4ff}
 @media(max-width:480px){header{gap:4px;padding-inline:7px}header button{padding:0 8px}#title{flex:1;max-width:unset}.logo{border:none;padding:0}#title svg{display:none}}
+
+/* Private workspace */
+[hidden],body.locked>:not(#access),body:not(.locked)>#access{display:none!important}
+body.locked{display:block;overflow:auto;background:#edf3ff;height:auto}
+#access{min-height:100dvh;display:grid;place-items:center;padding:22px 14px;background:radial-gradient(ellipse at top left,#fcfdff 0%,transparent 63%),radial-gradient(circle at bottom right,#d9e5ff,transparent 60%),radial-gradient(#aec3fb65 .7px,transparent 1px) 0 0/18px 18px}
+.accessPanel{background:#fff;border:1px solid #dee7fc;box-shadow:0 24px 70px #1b438917;border-radius:24px;padding:clamp(24px,5vw,41px);width:min(100%,448px)}
+.identity{display:flex;align-items:center;font-weight:750;letter-spacing:-.75px;font-size:1.38rem}
+.identity svg{width:36px!important;height:32px!important;stroke:none!important;margin-right:9px}
+.identity strong{color:var(--b);margin-left:4px}
+.accountBadge{font-size:.68rem;letter-spacing:1.55px;color:#2a57d9;font-weight:750;margin:32px 0 9px}
+#access h1{font-size:1.9rem;letter-spacing:-1px;margin:0 0 10px}
+#access p,.videoRow small{font-size:.92rem;color:#586983;line-height:1.5}
+#accessForm{display:grid;gap:16px;margin-top:23px}
+#access label{margin:0;color:#223554;font-size:.91rem;display:grid;gap:7px}
+#access input,#enter{width:100%;min-height:46px;font-size:16px;padding:10px 12px}
+#access #accessState{color:#a7362b;margin-top:12px}
+.accessFoot{border-top:1px solid #e6ebf7;margin-top:22px;padding-top:16px;font-size:.81rem;color:#65718b}
+#archiveList,.videoRow{display:grid;gap:8px}
+.videoRow{padding:14px 0;border-top:1px solid #e3e8f4}
+.videoRow button{justify-self:start}
+#archivePlayer{max-width:100%;max-height:44dvh;display:block;margin:auto}
+#archiveMsg{font-weight:600;color:#1949c4}
+@media(max-width:1140px){#library span{display:none}header{gap:6px;padding-inline:10px}header button{padding-inline:9px}}
+@media(max-width:620px){header{gap:3px;padding-inline:5px}header button{padding-inline:6px}#title{min-width:0;flex:1;overflow:hidden}header .spacer{display:none}#export svg{display:none}}
+@media(max-width:365px){header .logo{display:none}header button{padding-inline:5px}}

@@ -29,19 +29,8 @@ let project=base(),sel=0,tabName='Edit',pos=0,playing=false,busy=false,muted=fal
 let current=()=>project.scenes[sel]
 function toast(msg){$('toast').hidden=false;$('toast').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,4200)}
 function modal(name,html){stop();$('result')?.pause();$('heading').textContent=name;$('content').innerHTML=html;$('modal').showModal()}
-function hide(){studioCleanup?.();studioCleanup=null;$('modal').close();$('result')?.pause();$('content').replaceChildren()}
+function hide(){clearPlayer();studioCleanup?.();studioCleanup=null;$('modal').close();$('result')?.pause();$('content').replaceChildren()}
 on('close',hide)
-function openDB(){return new Promise(resolve=>{try{
- let r=indexedDB.open('motionforge-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('projects');r.onerror=()=>resolve();r.onsuccess=()=>resolve(r.result)
-}catch{resolve()}})}
-function save(){
- $('saved').textContent='Saving…';let ticket=++rev
- setTimeout(()=>{
- if(ticket!==rev)return
- let fail=()=>{$('saved').textContent='Use project file';$('saved').title='Local storage unavailable. Save a project file.'}
- try{const tx=db.transaction('projects','readwrite');tx.objectStore('projects').put(project,'latest');tx.oncomplete=()=>{if(ticket===rev)$('saved').innerHTML=icon('save')+'Saved locally'};tx.onabort=fail}catch{fail()}
- },350)
-}
 function checkpoint(){
  stop()
  // Imported assets are immutable. Keep references instead of copying megabytes per keystroke.
@@ -147,7 +136,7 @@ $('ticks').onpointerdown=e=>{$('ticks').setPointerCapture(e.pointerId);seek(e)}
 $('ticks').onpointermove=e=>{if($('ticks').hasPointerCapture(e.pointerId))seek(e)}
 $('zoom').oninput=()=>{$('tracks').style.width=100*$('zoom').value+'%';timeline();paint()}
 for(let k of ['less','more'])on(k,()=>{$('zoom').value=+$('zoom').value+(k==='more'?.25:-.25);$('zoom').oninput()})
-document.onkeydown=e=>{if($('modal').open||/INPUT|TEXTAREA|BUTTON|SELECT/.test(e.target.tagName))return
+document.onkeydown=e=>{if(locked||document.body.classList.contains('hub')||$('modal').open||/INPUT|TEXTAREA|BUTTON|SELECT/.test(e.target.tagName))return
  if(e.key==='Escape')$('stage').classList.remove('large')
  if(e.code==='Space'){e.preventDefault();toggle()}
 }

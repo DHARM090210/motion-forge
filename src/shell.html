@@ -7,12 +7,34 @@
 <title>Motion Forge | HAXIONTECH</title>
 <style>/*STYLE*/</style>
 </head>
-<body>
+<body class="locked">
+<section id="access" aria-label="Private workspace">
+ <div class="accessPanel">
+  <div class="identity"><svg viewBox="0 0 44 38" width="36" aria-hidden="true"><path fill="#2158ff" d="M0 34 13 4h9L9 34zm13 0L26 4h17l-4 9h-8l-9 21z"/><path fill="#749aff" d="m26 34 7-16h8l-7 16z"/></svg>Motion <strong>Forge</strong></div>
+  <div class="accountBadge">HAXIONTECH &nbsp; / &nbsp; PRIVATE WORKSPACE</div>
+  <h1 id="accessHeading">Opening your studio…</h1>
+  <p id="accessHint">Checking access to this workspace.</p>
+  <form id="accessForm" hidden>
+   <label>Login ID<input id="accountEmail" required type="email" autocomplete="username" placeholder="Email address" maxlength="254" autocapitalize="none" spellcheck="false"></label>
+   <label>Password<input id="accountPass" required type="password" autocomplete="current-password" minlength="15" maxlength="256" placeholder="Your password"></label>
+   <label id="confirmLabel" hidden>Confirm password<input id="accountConfirm" type="password" autocomplete="new-password" maxlength="256" placeholder="Repeat your password"></label>
+   <button id="enter" class="blue wide" type="submit">Unlock studio</button>
+  </form>
+  <p id="accessState" role="status"></p>
+  <button hidden id="reopen">Reload</button>
+  <button type="button" id="accessTeam">Team sign-in</button><div class="accessFoot"><span id="scope"></span> · Encrypted on this device</div>
+ </div>
+</section>
+<div id="desk"></div>
 <header>
+ <button id="dashboard" aria-label="Studio home" title="Studio home" data-icon="folder">Home</button>
  <div class="logo"><svg viewBox="0 0 44 38" width="39" aria-hidden="true"><path fill="#2158ff" d="M0 34 13 4h9L9 34zm13 0L26 4h17l-4 9h-8l-9 21z"/><path fill="#749aff" d="m26 34 7-16h8l-7 16z"/></svg><b>Motion <em>Forge</em></b></div>
  <button class="clear" id="title" title="Rename project"></button>
  <span class="spacer"></span><small id="saved"></small>
+ <button id="lock" title="Lock workspace" aria-label="Lock workspace"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg></button>
  <button id="studio" aria-label="Voice" title="Voice studio" data-icon="audio"><span>Voice</span></button>
+ <button id="addQueue" title="Queue current edit" aria-label="Queue current edit" data-icon="plus"><span>Queue</span></button>
+ <button id="library" title="Saved videos" aria-label="Saved videos" data-icon="film"><span>Videos</span></button>
  <button id="files" title="Projects" data-icon="folder"><span>Projects</span></button>
  <button class="blue" id="export" data-icon="export">Export<span> video</span></button>
 </header>

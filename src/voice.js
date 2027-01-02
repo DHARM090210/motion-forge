@@ -29,7 +29,7 @@ async function speechWorker(){
    for(let i=0;i<e.data.lines.length;i++){
     send('Speaking scene '+(i+1)+' of '+e.data.lines.length)
     let text=e.data.lines[i]
-    let audio=text?(await engine.generate(text,{voice:'am_michael',speed:e.data.speed})).audio:new Float32Array(0)
+    let audio=text?(await engine.generate(text,{voice:e.data.voice,speed:e.data.speed})).audio:new Float32Array(0)
     clips.push(audio)
    }
    postMessage({clips},clips.map(a=>a.buffer))
@@ -42,7 +42,7 @@ function wavFile(pcm){
  const u=(o,n)=>v.setUint32(o,n,true),w=(o,n)=>v.setUint16(o,n,true)
  txt(0,'RIFF');u(4,b.byteLength-8);txt(8,'WAVEfmt ');u(16,16);w(20,1);w(22,1);u(24,24000);u(28,48000);w(32,2);w(34,16);txt(36,'data');u(40,pcm.length*2)
  pcm.forEach((n,i)=>v.setInt16(44+2*i,clamp(n,-1,1)*32767,true))
- return new File([b],'Motion Forge · Michael.wav',{type:'audio/wav'})
+ return new File([b],'Motion Forge · '+settings().voice+'.wav',{type:'audio/wav'})
 }
 function alignVoice(clips,scenes){
  if(clips.length!==scenes.length)throw Error('Scene count changed. Generate again.')
@@ -60,13 +60,13 @@ function voiceLayout(p){
 }
 function voiceStudio(){
  const lines=project.scenes.map(s=>s.narration??(s.caption||s.title))
- modal('Voice studio','<div class="sub"><h3>Michael · English male</h3><p>Generate scene by scene on this device with Kokoro. No API key or per-video fees. The first run downloads about 120 MB from jsDelivr and Hugging Face. Your text stays on this device. Use Wi-Fi and a desktop for best results.</p></div>'+
+ modal('Voice studio','<div class="sub"><h3>'+esc(settings().voice)+' · English male</h3><p>Generate scene by scene on this device with Kokoro. No API key or per-video fees. The first run downloads about 120 MB from jsDelivr and Hugging Face. Your text stays on this device. Use Wi-Fi and a desktop for best results.</p></div>'+
  lines.map((v,i)=>area('line'+i,'Scene '+num(i+1)+' · '+project.scenes[i].d+'s',v,180)).join('')+
- select('pace','Pace',['0.95','1.05','1.15'],'1.05')+'<small>Blank lines leave silence. Longer narration automatically extends its scene. Review timing before export.</small>'+
+ select('pace','Pace',['0.95','1.05','1.15'],settings().pace)+'<small>Blank lines leave silence. Longer narration automatically extends its scene. Review timing before export.</small>'+
  btn('createVoice','Generate local narration','blue wide')+'<p id="voiceStatus" role="status"></p><div id="listen"></div>'+
  '<details><summary>Fish Audio · personal developer test only</summary><div class="sub"><p>Test s3-pro-free with your own key and an authorized voice. No paid fallback. Fair-use capacity varies. Free output is excluded from projects and exports.</p><p>The HTTPS server forwards your key and test text to Fish Audio. The app clears the key field after submission and never saves it. Fish may retain content. Never submit client data.</p>'+
  '<label>API key<input type="password" id="fishKey" autocomplete="off" maxlength="512" spellcheck="false"></label>'+
- input('fishVoice','Optional authorized voice ID','',32)+area('fishText','Personal test text','The morning sun is shining over the hills.',240)+
+ input('fishVoice','Optional authorized voice ID',settings().fishVoice,32)+area('fishText','Personal test text','The morning sun is shining over the hills.',240)+
  check('fishConsent','I have permission and this is a personal test.',false)+btn('fishTest','Test free model')+'<div id="fishResult"></div></div></details>')
  const fishEnabled=location.protocol==='https:'&&location.hostname==='motion-forge-haxiontech.netlify.app'
  if(!fishEnabled){
@@ -112,7 +112,7 @@ function voiceStudio(){
      })
     }catch(e){error(e.message)}
    }
-   worker.postMessage({lines:script,speed:+$('pace').value})
+   worker.postMessage({lines:script,voice:settings().voice,speed:+$('pace').value})
   }catch(e){error(e.message)}
  })
  on('fishTest',async()=>{

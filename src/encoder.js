@@ -81,7 +81,9 @@ async function offlineRender(w){
   if(lastURL)URL.revokeObjectURL(lastURL)
   lastBlob=file;lastURL=URL.createObjectURL(file);lastName=fname()+'.webm'
   modal('Video ready','<video id="result" controls playsinline src="'+lastURL+'"></video><p>'+w+' × '+w*16/9+' · '+count+' frames · '+(file.size/1048576).toFixed(1)+' MB</p><a class="blue wide" href="'+lastURL+'" download="'+lastName+'">'+icon('download')+' Download WEBM</a>')
+  storeRender(file,lastName,seconds)
  }catch(e){
+  jobFinished(renderJob,cancelled?'Cancelled':e.message)
   if(cancelled)hide()
   else modal('Render stopped','<p>'+esc(e.message)+'</p><p>Try 720p or a real-time recording option.</p>'+btn('retry','Back to export'))
  }finally{

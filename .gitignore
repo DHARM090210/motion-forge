@@ -15,3 +15,12 @@ models/
 .local/
 src/*.jpg
 src/*.mp3
+
+netlify/lib/account.mjs
+renders/
+captures/
+*.token
+*.sqlite*
+*.png
+*.wav
+*.motion-job
